@@ -1,0 +1,19 @@
+import { Table, Model, Column, ForeignKey } from "sequelize-typescript";
+
+import { Patient } from "../patient/patient.model";
+import { Diagnose } from "../diagnose/diagnose.model";
+
+@Table({
+  timestamps: true,
+  tableName: "patientDiagnose",
+  paranoid: true,
+})
+export class PatientDiagnose extends Model {
+  @ForeignKey(() => Patient)
+  @Column
+  patientId!: number;
+
+  @ForeignKey(() => Diagnose)
+  @Column
+  diagnosisId!: number;
+}

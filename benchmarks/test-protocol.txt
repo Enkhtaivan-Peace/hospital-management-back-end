@@ -1,0 +1,8 @@
+#apache ашиглан stress test хийхийн тулд:
+1. энэ зам руу орно:  D:\program files\xampp\apache\bin> 
+2. энэ командыг ажиллуулна: ab.exe -n 1000000 -c 10000 http://localhost:8001/api/v1/todos
+
+
+#nodejs ашиглан stress test хийх:
+     
+node benchmarks/benchmarkFileName.js 10000 10 // тухайн req - рүү 10000 connection үүсгэж, connection бүр 10 удаа хандана гэх утгатай

@@ -1,0 +1,64 @@
+import express, { Express } from "express";
+import http, { Server as HttpServer } from "http";
+import { start } from "./core";
+// import { cache } from '../cache/redis'
+import file from "../file/file";
+import logger from "../logger/morgan";
+import globalCors from "../cors/cors";
+import request from "../request/request";
+import cookie from "../cookie/cookie";
+import securities from "../security/security";
+import { error } from "../error/error";
+import { diagnoseRoutes } from "../../entities/diagnose/diagnose.routes";
+import { patientRoutes } from "../../entities/patient/patient.routes";
+import { patientDiagnoseRoutes } from "../../entities/patientDiagnose/PatientDiagnose.routes";
+import { userRoutes } from "../../entities/user/user.routes";
+import { adminRoutes } from "../../entities/admin/admin.routes";
+
+export class ExpressServer {
+  private app: Express;
+  private httpServer: HttpServer;
+  private port: number | string;
+
+  constructor(port: number | string) {
+    this.app = express();
+    this.httpServer = http.createServer(this.app);
+    this.port = port;
+    this.middlewares();
+    this.allApis();
+    this.errorHandlers();
+  }
+
+  public getHttpServer(): HttpServer {
+    return this.httpServer;
+  }
+
+  public startServer(): void {
+    void start(this.httpServer, this.port);
+  }
+
+  public middlewares() {
+    // cache()
+    file(this.app, express);
+    logger(this.app);
+    globalCors(this.app);
+    request(this.app);
+    cookie(this.app);
+    securities(this.app);
+  }
+
+  public allApis() {
+    adminRoutes(this.app);
+    userRoutes(this.app);
+    diagnoseRoutes(this.app);
+    patientRoutes(this.app);
+    patientDiagnoseRoutes(this.app);
+    // todoRoutes(this.app)
+  }
+
+  public errorHandlers() {
+    //errors
+    // apis - ийн дараа error middleware - ийг тавьж өгөх хэрэгтэй
+    error(this.app);
+  }
+}

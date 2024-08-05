@@ -1,0 +1,8 @@
+const path = require('path');
+
+module.exports = {
+  config: path.resolve('.', './cli/config/config.js'),
+  'models-path': path.resolve('./cli/models'),
+  'seeders-path': path.resolve('./cli/seeders'),
+  'migrations-path': path.resolve('./cli/migrations')
+};

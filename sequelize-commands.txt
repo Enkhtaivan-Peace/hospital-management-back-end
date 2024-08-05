@@ -1,0 +1,6 @@
+npm install -g sequelize-cli
+sequelize-cli db:drop
+sequelize-cli db:create
+runSeeds - ийг засаж ажиллуулах
+npx sequelize-cli model:generate --name User --attributes firstName:string,lastName:string,email:string
+

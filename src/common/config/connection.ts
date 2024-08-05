@@ -1,0 +1,27 @@
+// @/connection.ts
+import { Sequelize } from "sequelize-typescript";
+import dotenv from "dotenv";
+import { User } from "../../entities/user/user.model";
+import { Patient } from "../../entities/patient/patient.model";
+import { Diagnose } from "../../entities/diagnose/diagnose.model";
+import { PatientDiagnose } from "../../entities/patientDiagnose/PatientDiagnose.model";
+import { Admin } from "../../entities/admin/admin.model";
+
+dotenv.config();
+const connection = new Sequelize({
+  dialect: "mysql",
+  host: process.env.HOST,
+  username: process.env.DB_USER,
+  password: process.env.DB_PASS,
+  database: process.env.DB_NAME,
+  logging: false,
+  models: [Admin, User, Patient, Diagnose, PatientDiagnose],
+  pool: {
+    max: 100,
+    min: 0,
+    acquire: 60000,
+    idle: 10000,
+  },
+});
+
+export default connection;

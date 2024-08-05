@@ -1,0 +1,11 @@
+debug хийхдээ project - оо унтраана, дараа нь debug хийх товчин дээр дарж debug - горимоор асаана
+
+
+// .env файлыг үүсгэж доорхи өгөгдлүүдийг хуулна уу
+DB_USER=root
+DB_PASS=
+DB_NAME="ts-sequelize-mysql-demo"
+HOST=localhost
+PORT=8001
+ACCESS_TOKEN_SECRET=10BramidaSecret!99950869@phillAnderson
+REFRESH_TOKEN_SECRET=10bradimdaRefresh99950869@

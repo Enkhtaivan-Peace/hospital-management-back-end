@@ -1,0 +1,76 @@
+import {
+  Table,
+  Model,
+  Column,
+  DataType,
+  Length,
+  Unique,
+  DeletedAt,
+  BeforeValidate,
+  BelongsToMany,
+} from "sequelize-typescript";
+import { Diagnose } from "../diagnose/diagnose.model";
+import { PatientDiagnose } from "../patientDiagnose/PatientDiagnose.model";
+
+@Table({
+  timestamps: true,
+  tableName: "patient",
+  paranoid: true,
+})
+export class Patient extends Model {
+  @Length({
+    msg: "Үйлчлүүлэгчийн нэрний урт 3-255 урттай байх ёстой",
+    min: 3,
+    max: 255,
+  })
+  @Column({
+    type: DataType.STRING(255),
+    allowNull: false,
+  })
+  name!: string;
+
+  @Unique({
+    name: "registerNumber",
+    msg: "Регистер талбарын утга давхардахгүй байх ёстой",
+  })
+  @Column({
+    type: DataType.STRING(10),
+    allowNull: false,
+  })
+  registerNumber!: string;
+
+  @Length({
+    msg: "Үйлчлүүлэгчийн нэрний урт 3-255 урттай байх ёстой",
+    min: 3,
+    max: 255,
+  })
+  @Column({
+    type: DataType.TEXT,
+    allowNull: false,
+  })
+  address!: string;
+
+  @Column({
+    type: DataType.BOOLEAN,
+    defaultValue: true,
+  })
+  isUb!: boolean;
+
+  @Column({
+    type: DataType.TEXT,
+    allowNull: false,
+  })
+  desc!: string;
+
+  @Column({
+    type: DataType.BOOLEAN,
+    defaultValue: false,
+  })
+  isInControl!: boolean;
+
+  @DeletedAt
+  deletionDate!: Date;
+
+  @BelongsToMany(() => Diagnose, () => PatientDiagnose)
+  diagnoses!: Diagnose[];
+}
