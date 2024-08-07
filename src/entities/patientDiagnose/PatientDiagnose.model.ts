@@ -15,5 +15,5 @@ export class PatientDiagnose extends Model {
 
   @ForeignKey(() => Diagnose)
   @Column
-  diagnosisId!: number;
+  diagnoseId!: number;
 }

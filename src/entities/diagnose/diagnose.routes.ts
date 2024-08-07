@@ -16,6 +16,6 @@ router.route("/:id").put(editDiagnoseById);
 router.route("/:id").delete(deleteDiagnose);
 
 export function diagnoseRoutes(app: Express) {
-  app.get("/api/v1/courses/seeds", getDiagnoseSeeds);
-  app.use("/api/v1/courses", router);
+  app.get("/api/v1/diagnoses/seeds", getDiagnoseSeeds);
+  app.use("/api/v1/diagnoses", router);
 }

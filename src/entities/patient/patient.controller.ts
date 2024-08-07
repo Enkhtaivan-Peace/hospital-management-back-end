@@ -7,7 +7,7 @@ import {
   saveModel,
   updateModel,
 } from "../../utils/crud";
-import { createRandomCourses } from "../../utils/seed";
+
 import { slugger } from "../../utils/string";
 import { Patient } from "./patient.model";
 
@@ -24,7 +24,6 @@ export async function getPatients(
   const responseData = {
     success,
     message,
-    // statusCode,
     data,
     paginate,
   };
@@ -69,8 +68,7 @@ export async function editPatientById(
 ): Promise<Response> {
   const { id } = req.params;
   const where = { where: { id } };
-  const slug = slugger(req.body.name);
-  const editedCourse = { ...req.body, slug };
+  const editedCourse = { ...req.body };
   const { success, statusCode } = await updateModel(
     Patient,
     where,
@@ -98,13 +96,26 @@ export async function deletePatient(
     statusCode,
     message,
   };
-  return res.status(200).json(responseData);
+  return res.status(statusCode).json(responseData);
 }
 
 export async function getPatientSeeds(
   req: Request,
   res: Response
 ): Promise<Response> {
-  const courseSeeds = createRandomCourses(100);
+  const courseSeeds = [
+    {
+      id: 1,
+      name: "John Doe",
+      registerNumber: "УБ69291015",
+      address: "Улаанбаатар, Хан-Уул дүүрэг, 28-28",
+      isUb: true,
+      desc: "Ийм байдалтай байсан, ийм зовиуртай гэх мэт нэмэлт тайлбар бичнэ!!!",
+      isInControl: true,
+      createdAt: "2024-08-07T07:41:50.000Z",
+      updatedAt: "2024-08-07T07:56:06.000Z",
+      deletionDate: null,
+    },
+  ];
   return res.status(200).json(courseSeeds);
 }

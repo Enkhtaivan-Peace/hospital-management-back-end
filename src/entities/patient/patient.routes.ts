@@ -17,5 +17,5 @@ router.route("/:id").delete(deletePatient);
 
 export function patientRoutes(app: Express) {
   app.get("/api/v1/courses/seeds", getPatientSeeds);
-  app.use("/api/v1/courses", router);
+  app.use("/api/v1/patients", router);
 }

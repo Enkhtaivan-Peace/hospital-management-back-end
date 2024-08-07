@@ -57,6 +57,12 @@ export class Patient extends Model {
   isUb!: boolean;
 
   @Column({
+    type: DataType.BOOLEAN,
+    defaultValue: true,
+  })
+  gender!: boolean;
+
+  @Column({
     type: DataType.TEXT,
     allowNull: false,
   })

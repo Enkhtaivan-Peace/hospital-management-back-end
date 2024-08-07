@@ -69,16 +69,21 @@ export async function editDiagnoseById(
 ): Promise<Response> {
   const { id } = req.params;
   const where = { where: { id } };
-  const slug = slugger(req.body.name);
-  const editedDiagnose = { ...req.body, slug };
+  // const slug = slugger(req.body.name);
+  const editedDiagnose = { ...req.body };
+
   const { success, statusCode } = await updateModel(
     Diagnose,
     where,
     editedDiagnose
   );
+
   const message = success ? "Онош засагдлаа!" : "Онош засахад алдаа гарлаа!";
   const responseData = { success, message };
-  return res.status(statusCode).json(responseData);
+  console.log(Object.keys(editedDiagnose).length === 0);
+  return res
+    .status(Object.keys(editedDiagnose).length === 0 ? 400 : statusCode)
+    .json(responseData);
 }
 
 export async function deleteDiagnose(
@@ -94,13 +99,39 @@ export async function deleteDiagnose(
     statusCode,
     message,
   };
-  return res.status(200).json(responseData);
+  return res.status(statusCode).json(responseData);
 }
 
 export async function getDiagnoseSeeds(
   req: Request,
   res: Response
 ): Promise<Response> {
-  const courseSeeds = createRandomCourses(100);
+  const courseSeeds = [
+    {
+      id: 1,
+      name: "зүрх",
+      description:
+        " ийм байдалтай байсан, ийм зовиуртай гэх мэт нэмэлт тайлбар бичнэ",
+      createdAt: "2024-08-07T06:44:46.000Z",
+      updatedAt: "2024-08-07T07:46:51.000Z",
+      deletedAt: null,
+    },
+    {
+      id: 2,
+      name: "уушиг",
+      description: "уушигны оноштой холбоотой тайлбар",
+      createdAt: "2024-08-07T06:47:57.000Z",
+      updatedAt: "2024-08-07T06:47:57.000Z",
+      deletedAt: null,
+    },
+    {
+      id: 3,
+      name: "ходоод",
+      description: "ходоодны оноштой холбоотой тайлбар",
+      createdAt: "2024-08-07T06:57:24.000Z",
+      updatedAt: "2024-08-07T07:29:38.000Z",
+      deletedAt: null,
+    },
+  ];
   return res.status(200).json(courseSeeds);
 }
