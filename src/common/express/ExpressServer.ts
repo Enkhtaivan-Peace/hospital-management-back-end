@@ -9,11 +9,11 @@ import request from "../request/request";
 import cookie from "../cookie/cookie";
 import securities from "../security/security";
 import { error } from "../error/error";
-import { diagnoseRoutes } from "../../entities/diagnose/diagnose.routes";
-import { patientRoutes } from "../../entities/patient/patient.routes";
-import { patientDiagnoseRoutes } from "../../entities/patientDiagnose/PatientDiagnose.routes";
-import { userRoutes } from "../../entities/user/user.routes";
-import { adminRoutes } from "../../entities/admin/admin.routes";
+import { diagnoseRoutes } from "../../features/diagnose/diagnose.routes";
+import { patientRoutes } from "../../features/patient/patient.routes";
+import { patientDiagnoseRoutes } from "../../features/patientDiagnose/PatientDiagnose.routes";
+import { userRoutes } from "../../features/user/user.routes";
+import { adminRoutes } from "../../features/admin/admin.routes";
 
 export class ExpressServer {
   private app: Express;

@@ -1,17 +1,17 @@
 import { faker } from "@faker-js/faker";
 import { diagnoseSeeds } from "./seeds/diagnoseSeeds";
-import { Diagnose } from "../entities/diagnose/diagnose.model";
+import { Diagnose } from "../features/diagnose/diagnose.model";
 import { patientSeeds } from "./seeds/patientSeeds";
-import { Patient } from "../entities/patient/patient.model";
-// import { Admin } from "../entities/admin/admin.model";
-// import { Category } from "../entities/category/category.model";
-// import { Course } from "../entities/course/course.model";
-// import { User } from "../entities/user/user.model";
+import { Patient } from "../features/patient/patient.model";
+// import { Admin } from "../features/admin/admin.model";
+// import { Category } from "../features/category/category.model";
+// import { Course } from "../features/course/course.model";
+// import { User } from "../features/user/user.model";
 // import { admins } from "./seeds/adminSeeds";
 // import { categories } from "./seeds/categorySeeds";
 // import { courses } from "./seeds/courseSeeds";
 // import { users } from "./seeds/usersSeeds";
-// import { Todo } from "../entities/todo/todo.model";
+// import { Todo } from "../features/todo/todo.model";
 // import { todos } from "./seeds/todoSeeds";
 
 //to avoid eslint no-unused-vars

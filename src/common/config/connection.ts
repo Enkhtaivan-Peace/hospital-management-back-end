@@ -1,11 +1,11 @@
 // @/connection.ts
 import { Sequelize } from "sequelize-typescript";
 import dotenv from "dotenv";
-import { User } from "../../entities/user/user.model";
-import { Patient } from "../../entities/patient/patient.model";
-import { Diagnose } from "../../entities/diagnose/diagnose.model";
-import { PatientDiagnose } from "../../entities/patientDiagnose/PatientDiagnose.model";
-import { Admin } from "../../entities/admin/admin.model";
+import { User } from "../../features/user/user.model";
+import { Patient } from "../../features/patient/patient.model";
+import { Diagnose } from "../../features/diagnose/diagnose.model";
+import { PatientDiagnose } from "../../features/patientDiagnose/PatientDiagnose.model";
+import { Admin } from "../../features/admin/admin.model";
 
 dotenv.config();
 const connection = new Sequelize({
