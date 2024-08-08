@@ -48,8 +48,8 @@ export async function addPatient(
   req: Request,
   res: Response
 ): Promise<Response> {
-  const newCourse = req.body;
-  const { data, success, statusCode } = await saveModel(Patient, newCourse);
+  const newPatient = req.body;
+  const { data, success, statusCode } = await saveModel(Patient, newPatient);
   const message = success
     ? "Үйлчлүүлэгч амжилттай нэмлээ!"
     : "Үйлчлүүлэгч нэмэх үйлдэл амжилтгүй!";

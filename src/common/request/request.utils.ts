@@ -1,79 +1,79 @@
-import { Op } from 'sequelize'
+import { Op } from "sequelize";
 
 export async function pagination(
-    page: any,
-    limit: any,
-    model: any,
-    paginateWhere: any
+  page: any,
+  limit: any,
+  model: any,
+  paginateWhere: any
 ): Promise<any> {
-    const convertedWhere = paginateWhere ? { where: { ...paginateWhere } } : ''
-    // const convertedWhere = { where: {  } }
-    const total = await model.count({ ...convertedWhere })
-    const pageCount = Math.ceil(total / limit)
-    const start = (page - 1) * limit + 1
-    let end = start + limit - 1
-    if (end > total) end = total
+  const convertedWhere = paginateWhere ? { where: { ...paginateWhere } } : "";
+  // const convertedWhere = { where: {  } }
+  const total = await model.count({ ...convertedWhere });
+  const pageCount = Math.ceil(total / limit);
+  const start = (page - 1) * limit + 1;
+  let end = start + limit - 1;
+  if (end > total) end = total;
 
-    const pagination = {
-        total,
-        pageCount,
-        start,
-        end,
-        limit,
-        nextPage: 0,
-        prevPage: 0,
-    }
+  const pagination = {
+    total,
+    pageCount,
+    start,
+    end,
+    limit,
+    nextPage: 0,
+    prevPage: 0,
+  };
 
-    if (page < pageCount) pagination.nextPage = page + 1
-    if (page > 1) pagination.prevPage = page - 1
+  if (page < pageCount) pagination.nextPage = page + 1;
+  if (page > 1) pagination.prevPage = page - 1;
 
-    return pagination
+  return pagination;
 }
 
 export async function prepareRequest(
-    queryObj: any = {},
-    model: any
+  queryObj: any = {},
+  model: any
 ): Promise<any> {
-    const page = parseInt(queryObj.page) || 1
-    const limit = parseInt(queryObj.limit) || 100
-    const sort = queryObj.sort
-    let select = queryObj.select
-    const search = queryObj.search
-    // console.log('queryObj', queryObj)
+  const page = parseInt(queryObj.page) || 1;
+  const limit = parseInt(queryObj.limit) || 100;
+  const sort = queryObj.sort;
+  let select = queryObj.select;
+  const search = queryObj.search;
+  // console.log('queryObj', queryObj)
 
-    const filterFieldName = queryObj.search ? queryObj.searchField : 'name'
-    const filterWhere = search
-        ? { [filterFieldName]: { [Op.like]: `%${search}%` } }
-        : {}
-    const paginate = await pagination(page, limit, model, filterWhere)
+  const filterFieldName = queryObj.search ? queryObj.searchField : "name";
+  const filterWhere = search
+    ? { [filterFieldName]: { [Op.like]: `%${search}%` } }
+    : {};
+  const paginate = await pagination(page, limit, model, filterWhere);
 
-    if (select) select = select.split(' ');
-    ['select', 'sort', 'page', 'limit', 'search', 'searchField'].forEach(
-        (el) => delete queryObj[el]
-    )
+  if (select) select = select.split(" ");
+  ["select", "sort", "page", "limit", "search", "searchField"].forEach(
+    (el) => delete queryObj[el]
+  );
 
-    const whereClause = { ...queryObj }
+  const whereClause = { ...queryObj };
 
-    const query = {
-        offset: paginate.start - 1,
-        limit,
-        where: { ...whereClause, ...filterWhere },
-        attributes: {},
-        order: '',
-        search: {},
-    }
+  const query = {
+    offset: paginate.start - 1,
+    limit,
+    where: { ...whereClause, ...filterWhere },
+    attributes: {},
+    order: "",
+    search: {},
+  };
 
-    if (select) query.attributes = select
-    if (sort) {
-        query.order = sort
-            .split(' ')
-            .map((el: any) => [
-                el.charAt(0) === '-' ? el.substring(1) : el,
-                el.charAt(0) === '-' ? 'DESC' : 'ASC',
-            ])
-    }
+  if (select) query.attributes = select;
+  if (sort) {
+    query.order = sort
+      .split(" ")
+      .map((el: any) => [
+        el.charAt(0) === "-" ? el.substring(1) : el,
+        el.charAt(0) === "-" ? "DESC" : "ASC",
+      ]);
+  }
 
-    if (search) query.search = search
-    // console.log('queryObj', queryObj)
-    return { query, paginate }
+  if (search) query.search = search;
+  // console.log('queryObj', queryObj)
+  return { query, paginate };
 }
