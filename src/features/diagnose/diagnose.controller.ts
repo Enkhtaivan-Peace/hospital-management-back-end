@@ -1,5 +1,7 @@
 import { Request, Response } from "express";
 import { prepareRequest } from "../../common/request/request.utils";
+import asyncHandler from "express-async-handler";
+
 import {
   deleteModel,
   getModel,
@@ -11,96 +13,96 @@ import { createRandomCourses } from "../../utils/seed";
 import { slugger } from "../../utils/string";
 import { Diagnose } from "./diagnose.model";
 
-export async function getDiagnoses(
-  req: Request,
-  res: Response
-): Promise<Response> {
-  const queryOBJ = { ...req.query };
-  const { query, paginate } = await prepareRequest(queryOBJ, Diagnose);
-  const { data, success, statusCode, message } = await getModels(
-    Diagnose,
-    query
-  );
-  const responseData = {
-    success,
-    message,
-    // statusCode,
-    data,
-    paginate,
-  };
-  return res.status(statusCode).json(responseData);
-}
+export const getDiagnoses = asyncHandler(
+  async (req: Request, res: Response): Promise<any> => {
+    const queryOBJ = { ...req.query };
+    const { query, paginate } = await prepareRequest(queryOBJ, Diagnose);
+    const { data, success, statusCode, message } = await getModels(
+      Diagnose,
+      query
+    );
+    const responseData = {
+      success,
+      message,
+      // statusCode,
+      data,
+      paginate,
+    };
+    return res.status(statusCode).json(responseData);
+  }
+);
 
-export async function getDiagnoseById(
-  req: Request,
-  res: Response
-): Promise<Response> {
-  const { id } = req.params;
-  const where = { where: { id } };
-  const { data, success, statusCode } = await getModel(Diagnose, where);
-  const message = success
-    ? "Онош дэлгэрэнгүй"
-    : "Онош дэлгэрэнгүйг авахад алдаа гарлаа!";
-  const responseData = { success, message, data };
-  return res.status(statusCode).json(responseData);
-}
+export const getDiagnoseById = asyncHandler(
+  async (req: Request, res: Response): Promise<any> => {
+    const { id } = req.params;
+    const where = { where: { id } };
+    const { data, success, statusCode } = await getModel(Diagnose, where);
+    const message = success
+      ? "Онош дэлгэрэнгүй"
+      : "Онош дэлгэрэнгүйг авахад алдаа гарлаа!";
+    const responseData = { success, message, data };
+    return res.status(statusCode).json(responseData);
+  }
+);
 
-export async function addDiagnose(
-  req: Request,
-  res: Response
-): Promise<Response> {
-  const newDiagnose = req.body;
-  const { data, success, statusCode } = await saveModel(Diagnose, newDiagnose);
-  const message = success
-    ? "Онош амжилттай нэмлээ!"
-    : "Онош нэмэх үйлдэл амжилтгүй!";
-  const responseData = {
-    data,
-    message,
-    success,
-    statusCode,
-  };
-  return res.status(statusCode).json(responseData);
-}
+export const addDiagnose = asyncHandler(
+  async (req: Request, res: Response): Promise<any> => {
+    const newDiagnose = req.body;
+    const { data, success, statusCode } = await saveModel(
+      Diagnose,
+      newDiagnose
+    );
+    const message = success
+      ? "Онош амжилттай нэмлээ!"
+      : "Онош нэмэх үйлдэл амжилтгүй!";
+    const responseData = {
+      data,
+      message,
+      success,
+      statusCode,
+    };
+    return res.status(statusCode).json(responseData);
+  }
+);
 
-export async function editDiagnoseById(
-  req: Request,
-  res: Response
-): Promise<Response> {
-  const { id } = req.params;
-  const where = { where: { id } };
-  // const slug = slugger(req.body.name);
-  const editedDiagnose = { ...req.body };
+export const editDiagnoseById = asyncHandler(
+  async (req: Request, res: Response): Promise<any> => {
+    const { id } = req.params;
+    const where = { where: { id } };
+    // const slug = slugger(req.body.name);
+    const editedDiagnose = { ...req.body };
 
-  const { success, statusCode } = await updateModel(
-    Diagnose,
-    where,
-    editedDiagnose
-  );
+    const { success, statusCode } = await updateModel(
+      Diagnose,
+      where,
+      editedDiagnose
+    );
 
-  const message = success ? "Онош засагдлаа!" : "Онош засахад алдаа гарлаа!";
-  const responseData = { success, message };
-  console.log(Object.keys(editedDiagnose).length === 0);
-  return res
-    .status(Object.keys(editedDiagnose).length === 0 ? 400 : statusCode)
-    .json(responseData);
-}
+    const message = success ? "Онош засагдлаа!" : "Онош засахад алдаа гарлаа!";
+    const responseData = { success, message };
+    console.log(Object.keys(editedDiagnose).length === 0);
+    return res
+      .status(Object.keys(editedDiagnose).length === 0 ? 400 : statusCode)
+      .json(responseData);
+  }
+);
 
-export async function deleteDiagnose(
-  req: Request,
-  res: Response
-): Promise<Response> {
-  const { id } = req.params;
-  const where = { where: { id } };
-  const { success, statusCode } = await deleteModel(Diagnose, where);
-  const message = success ? "Онош устгагдлаа!" : "Онош устгахад алдаа гарлаа!";
-  const responseData = {
-    success,
-    statusCode,
-    message,
-  };
-  return res.status(statusCode).json(responseData);
-}
+export const deleteDiagnose = asyncHandler(
+  async (req: Request, res: Response): Promise<any> => {
+    const { id } = req.params;
+    const where = { where: { id } };
+    const { success, statusCode } = await deleteModel(Diagnose, where);
+    const message = success
+      ? "Онош устгагдлаа!"
+      : "Онош устгахад алдаа гарлаа!";
+    const responseData = {
+      success,
+      statusCode,
+      message,
+    };
+    return res.status(statusCode).json(responseData);
+  }
+);
 
 export async function getDiagnoseSeeds(
   req: Request,

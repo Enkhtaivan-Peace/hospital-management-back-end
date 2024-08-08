@@ -3,16 +3,12 @@ import { diagnoseSeeds } from "./seeds/diagnoseSeeds";
 import { Diagnose } from "../features/diagnose/diagnose.model";
 import { patientSeeds } from "./seeds/patientSeeds";
 import { Patient } from "../features/patient/patient.model";
+import { patientToDiagnoses } from "./seeds/patientDiagnosesSeeds";
+import { PatientDiagnose } from "../features/patientDiagnose/patientDiagnose.models";
 // import { Admin } from "../features/admin/admin.model";
-// import { Category } from "../features/category/category.model";
-// import { Course } from "../features/course/course.model";
 // import { User } from "../features/user/user.model";
 // import { admins } from "./seeds/adminSeeds";
-// import { categories } from "./seeds/categorySeeds";
-// import { courses } from "./seeds/courseSeeds";
 // import { users } from "./seeds/usersSeeds";
-// import { Todo } from "../features/todo/todo.model";
-// import { todos } from "./seeds/todoSeeds";
 
 //to avoid eslint no-unused-vars
 
@@ -131,10 +127,9 @@ function generateUniqueSlug() {
 
 export async function runSeeds() {
   // admins.map((admin) => Admin.create(admin));
-  // users.map((user) => User.create(user));
-  //   categories.map((category) => Category.create(category));
-  //   courses.map((course) => Course.create(course));
-  //   todos.map((todo) => Todo.create(todo));
   //   diagnoseSeeds.map((diagnose) => Diagnose.create(diagnose));
   //   patientSeeds.map((patient) => Patient.create(patient));
+  // patientToDiagnoses.map((patientToDiagnose) =>
+  //   PatientDiagnose.create(patientToDiagnose)
+  // );
 }
