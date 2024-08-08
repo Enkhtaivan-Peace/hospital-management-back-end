@@ -5,7 +5,7 @@ import {
   DataType,
   BelongsToMany,
 } from "sequelize-typescript";
-import { PatientDiagnose } from "../patientDiagnose/PatientDiagnose.model";
+import { PatientDiagnose } from "../patientDiagnose/patientDiagnose.models";
 import { Patient } from "../patient/patient.model";
 
 @Table({

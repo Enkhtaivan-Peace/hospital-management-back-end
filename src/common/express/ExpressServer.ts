@@ -11,7 +11,7 @@ import securities from "../security/security";
 import { error } from "../error/error";
 import { diagnoseRoutes } from "../../features/diagnose/diagnose.routes";
 import { patientRoutes } from "../../features/patient/patient.routes";
-import { patientDiagnoseRoutes } from "../../features/patientDiagnose/PatientDiagnose.routes";
+import { patientDiagnoseRoutes } from "../../features/patientDiagnose/patientDiagnose.routes";
 import { userRoutes } from "../../features/user/user.routes";
 import { adminRoutes } from "../../features/admin/admin.routes";
 

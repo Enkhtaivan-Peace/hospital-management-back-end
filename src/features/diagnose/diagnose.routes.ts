@@ -1,4 +1,5 @@
 import { Router, Express } from "express";
+import authenticate, { authorization } from "../../common/auth/authenticate";
 import {
   getDiagnoses,
   getDiagnoseById,
@@ -9,11 +10,15 @@ import {
 } from "./diagnose.controller";
 const router = Router();
 
-router.route("/").post(addDiagnose);
-router.route("/").get(getDiagnoses);
-router.route("/:id").get(getDiagnoseById);
-router.route("/:id").put(editDiagnoseById);
-router.route("/:id").delete(deleteDiagnose);
+router.route("/").post(authenticate, authorization("editor"), addDiagnose);
+router.route("/").get(authenticate, getDiagnoses);
+router.route("/:id").get(authenticate, getDiagnoseById);
+router
+  .route("/:id")
+  .put(authenticate, authorization("editor"), editDiagnoseById);
+router
+  .route("/:id")
+  .delete(authenticate, authorization("editor"), deleteDiagnose);
 
 export function diagnoseRoutes(app: Express) {
   app.get("/api/v1/diagnoses/seeds", getDiagnoseSeeds);

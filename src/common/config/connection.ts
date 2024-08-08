@@ -4,7 +4,7 @@ import dotenv from "dotenv";
 import { User } from "../../features/user/user.model";
 import { Patient } from "../../features/patient/patient.model";
 import { Diagnose } from "../../features/diagnose/diagnose.model";
-import { PatientDiagnose } from "../../features/patientDiagnose/PatientDiagnose.model";
+import { PatientDiagnose } from "../../features/patientDiagnose/patientDiagnose.models";
 import { Admin } from "../../features/admin/admin.model";
 
 dotenv.config();

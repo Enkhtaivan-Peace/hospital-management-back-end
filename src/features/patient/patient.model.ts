@@ -10,7 +10,7 @@ import {
   BelongsToMany,
 } from "sequelize-typescript";
 import { Diagnose } from "../diagnose/diagnose.model";
-import { PatientDiagnose } from "../patientDiagnose/PatientDiagnose.model";
+import { PatientDiagnose } from "../patientDiagnose/patientDiagnose.models";
 
 @Table({
   timestamps: true,

@@ -1,16 +1,26 @@
 import { Router, Express } from "express";
+import authenticate, { authorization } from "../../common/auth/authenticate";
+
 import {
   addDiagnosePatient,
   getDiagnosePatientsList,
   getPatientDiagnoses,
   getPatientDiagnosesList,
-} from "./PatientDiagnose.controller";
+} from "./patientDiagnose.controllers";
 const router = Router();
 
-router.route("/").get(getPatientDiagnoses);
-router.route("/").post(addDiagnosePatient);
-router.route("/patientDetail").get(getPatientDiagnosesList);
-router.route("/diagnoseDetail").get(getDiagnosePatientsList);
+router
+  .route("/")
+  .get(authenticate, authorization("editor"), getPatientDiagnoses);
+router
+  .route("/")
+  .post(authenticate, authorization("editor"), addDiagnosePatient);
+router
+  .route("/patientDetail")
+  .get(authenticate, authorization("editor"), getPatientDiagnosesList);
+router
+  .route("/diagnoseDetail")
+  .get(authenticate, authorization("editor"), getDiagnosePatientsList);
 
 export function patientDiagnoseRoutes(app: Express) {
   // app.get("/api/v1/courses/seeds", getDiagnoseSeeds);

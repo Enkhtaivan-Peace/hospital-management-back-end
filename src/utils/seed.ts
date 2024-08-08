@@ -130,8 +130,8 @@ function generateUniqueSlug() {
 }
 
 export async function runSeeds() {
-  //   admins.map((admin) => Admin.create(admin));
-  //   users.map((user) => User.create(user));
+  // admins.map((admin) => Admin.create(admin));
+  // users.map((user) => User.create(user));
   //   categories.map((category) => Category.create(category));
   //   courses.map((course) => Course.create(course));
   //   todos.map((todo) => Todo.create(todo));

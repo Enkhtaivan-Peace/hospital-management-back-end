@@ -1,7 +1,7 @@
 import { Request, Response } from "express";
 import { prepareRequest } from "../../common/request/request.utils";
 import { getModels } from "../../utils/crud";
-import { PatientDiagnose } from "./PatientDiagnose.model";
+import { PatientDiagnose } from "./patientDiagnose.models";
 import asyncHandler from "express-async-handler";
 import { Patient } from "../patient/patient.model";
 import { Diagnose } from "../diagnose/diagnose.model";
@@ -121,6 +121,7 @@ export const getDiagnosePatientsList = asyncHandler(
 
     res.status(200).json({
       message: "Тухайн оношд хамаарах үйлчлүүлэгч нар",
+      diagnose,
       patients: {
         data: patients,
         paginate: {
