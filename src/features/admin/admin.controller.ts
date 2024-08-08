@@ -22,7 +22,6 @@ import { Admin } from "./admin.model";
 export const getAdmins = asyncHandler(
   async (req: Request, res: Response): Promise<any> => {
     const queryObj = { ...req.query };
-    console.log("req.body", req.body);
     const { query, paginate } = await prepareRequest(queryObj, Admin);
     const where = { ...query, attributes: { exclude: ["password"] } };
     const { data, success, statusCode } = await getModels(Admin, where);

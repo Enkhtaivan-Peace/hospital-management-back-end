@@ -48,11 +48,10 @@ function authenticate(req: Request, res: Response, next: NextFunction): void {
 async function checkLoggedUser(
   decodedToken: any
 ): Promise<any | null | undefined> {
-  console.log("decodedToken", decodedToken);
+  // console.log("decodedToken", decodedToken);
   const loggedUserModel = "role" in decodedToken ? Admin : User;
   const where = { where: { id: decodedToken.id } };
   const loggedUser = await getModel(loggedUserModel, where);
-  console.log("loggedUser", loggedUser);
 
   return { isAdminUser: "role" in decodedToken, loggedUser };
 }
@@ -62,14 +61,12 @@ export function authorization(...roles: Role[]) {
     const loggedAdminOrUserRole: Role = req.body.loggedAdminOrUserRole;
     if (loggedAdminOrUserRole !== "super-admin") {
       if (!roles.includes(loggedAdminOrUserRole)) {
-        res
-          .status(403)
-          .json({
-            message:
-              "Таны эрх [" +
-              loggedAdminOrUserRole +
-              " ]. Энэ үйлдлийг хийхэд эрх хүрэлцэхгүй",
-          });
+        res.status(403).json({
+          message:
+            "Таны эрх [" +
+            loggedAdminOrUserRole +
+            " ]. Энэ үйлдлийг хийхэд эрх хүрэлцэхгүй",
+        });
         return;
       }
     }

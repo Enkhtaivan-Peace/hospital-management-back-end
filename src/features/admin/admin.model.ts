@@ -64,6 +64,12 @@ export class Admin extends Model {
     type: DataType.ENUM({ values: Roles }),
     allowNull: false,
     defaultValue: "editor",
+    validate: {
+      isIn: {
+        args: [Roles],
+        msg: `Роль нь зөвхөн дараах байж болно: ${Roles.join(", ")}`,
+      },
+    },
   })
   role!: string;
 
