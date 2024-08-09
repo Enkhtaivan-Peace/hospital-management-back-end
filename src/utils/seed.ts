@@ -5,9 +5,9 @@ import { patientSeeds } from "./seeds/patientSeeds";
 import { Patient } from "../features/patient/patient.model";
 import { patientToDiagnoses } from "./seeds/patientDiagnosesSeeds";
 import { PatientDiagnose } from "../features/patientDiagnose/patientDiagnose.models";
-// import { Admin } from "../features/admin/admin.model";
+import { Admin } from "../features/admin/admin.model";
+import { admins } from "./seeds/adminSeeds";
 // import { User } from "../features/user/user.model";
-// import { admins } from "./seeds/adminSeeds";
 // import { users } from "./seeds/usersSeeds";
 
 //to avoid eslint no-unused-vars
@@ -127,8 +127,8 @@ function generateUniqueSlug() {
 
 export async function runSeeds() {
   // admins.map((admin) => Admin.create(admin));
-  //   diagnoseSeeds.map((diagnose) => Diagnose.create(diagnose));
-  //   patientSeeds.map((patient) => Patient.create(patient));
+  // patientSeeds.map((patient) => Patient.create(patient));
+  // diagnoseSeeds.map((diagnose) => Diagnose.create(diagnose));
   // patientToDiagnoses.map((patientToDiagnose) =>
   //   PatientDiagnose.create(patientToDiagnose)
   // );

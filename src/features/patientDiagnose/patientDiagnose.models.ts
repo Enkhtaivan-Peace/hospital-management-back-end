@@ -2,6 +2,7 @@ import { Table, Model, Column, ForeignKey } from "sequelize-typescript";
 
 import { Patient } from "../patient/patient.model";
 import { Diagnose } from "../diagnose/diagnose.model";
+import { DiagnoseEurope } from "../diagnoseEurope/diagnoseEurope.model";
 
 @Table({
   timestamps: true,

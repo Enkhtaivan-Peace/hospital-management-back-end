@@ -6,6 +6,8 @@ import { Patient } from "../../features/patient/patient.model";
 import { Diagnose } from "../../features/diagnose/diagnose.model";
 import { PatientDiagnose } from "../../features/patientDiagnose/patientDiagnose.models";
 import { Admin } from "../../features/admin/admin.model";
+import { DiagnoseEurope } from "../../features/diagnoseEurope/diagnoseEurope.model";
+import { PatientEuropeDiagnose } from "../../features/patientEuropeDiagnose/patientEuropeDiagnose.models";
 
 dotenv.config();
 const connection = new Sequelize({
@@ -15,7 +17,15 @@ const connection = new Sequelize({
   password: process.env.DB_PASS,
   database: process.env.DB_NAME,
   logging: false,
-  models: [Admin, User, Patient, Diagnose, PatientDiagnose],
+  models: [
+    Admin,
+    User,
+    Patient,
+    Diagnose,
+    DiagnoseEurope,
+    PatientDiagnose,
+    PatientEuropeDiagnose,
+  ],
   pool: {
     max: 100,
     min: 0,

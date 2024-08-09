@@ -1,0 +1,137 @@
+import { Request, Response } from "express";
+import { prepareRequest } from "../../common/request/request.utils";
+import { getModels } from "../../utils/crud";
+import { PatientEuropeDiagnose } from "./patientEuropeDiagnose.models";
+import asyncHandler from "express-async-handler";
+import { Patient } from "../patient/patient.model";
+import { Op } from "sequelize";
+import { DiagnoseEurope } from "../diagnoseEurope/diagnoseEurope.model";
+
+export const addEuropeDiagnosePatient = asyncHandler(
+  async (req: Request, res: Response) => {
+    try {
+      const { patientId, diagnoseEuropeId } = req.body;
+      const patient = await Patient.findByPk(patientId);
+      const diagnoseEurope = await DiagnoseEurope.findByPk(diagnoseEuropeId);
+
+      if (patient && diagnoseEurope) {
+        await patient.$add("europeDiagnoses", diagnoseEurope);
+        res.status(200).json({ message: "Diagnose added to patient" });
+      } else {
+        res.status(404).json({ error: "Patient or Diagnose not found" });
+      }
+    } catch (error) {
+      console.log(error);
+      res.status(500).json({ error: "Error adding diagnoseEurope to patient" });
+    }
+  }
+);
+
+export const getPatientEuropeDiagnoses = asyncHandler(
+  async (req: Request, res: Response): Promise<any> => {
+    const queryOBJ = { ...req.query };
+    const { query, paginate } = await prepareRequest(
+      queryOBJ,
+      PatientEuropeDiagnose
+    );
+    const { data, success, statusCode, message } = await getModels(
+      PatientEuropeDiagnose,
+      query
+    );
+    const responseData = {
+      success,
+      message,
+      data,
+      paginate,
+    };
+    return res.status(statusCode).json(responseData);
+  }
+);
+
+export const getPatientEuropeDiagnosesList = asyncHandler(
+  async (req: Request, res: Response): Promise<any> => {
+    const { patientId } = req.query;
+
+    if (!patientId) {
+      res.status(400).json({ message: "patientId дамжуулна уу" });
+    }
+    const patient = await Patient.findByPk(+patientId!, {
+      include: [DiagnoseEurope], // Include the diagnoses in the response
+    });
+    if (patient) {
+      res.status(200).json(patient);
+    } else {
+      res.status(404).json({ error: "Patient not found" });
+    }
+  }
+);
+
+export const getEuropeDiagnosePatientsList = asyncHandler(
+  async (req: Request, res: Response): Promise<any> => {
+    const { diagnoseId } = req.query;
+
+    if (!diagnoseId) {
+      res.status(400).json({ message: "patientId дамжуулна уу" });
+    }
+
+    const diagnose = await DiagnoseEurope.findByPk(+diagnoseId!);
+    if (!diagnose) res.status(404).json({ message: "Онош олдсонгүй!" });
+
+    const patientWhere: any = {};
+
+    const { name, registerNumber, isInControl, gender, isUb } = req.query;
+    if (name) {
+      patientWhere.name = { [Op.like]: `%${name}%` };
+    } else if (registerNumber) {
+      patientWhere.registerNumber = { [Op.like]: `%${registerNumber}%` };
+    }
+
+    if (isInControl === "true" || isInControl === "false") {
+      const isControl = isInControl === "true" ? 1 : 0;
+      patientWhere.isInControl = { [Op.like]: `%${isControl}%` };
+    } else if (gender === "true" || gender === "false") {
+      const isMale = gender === "true" ? 1 : 0;
+      patientWhere.gender = { [Op.like]: `%${isMale}%` };
+    } else if (isUb) {
+      const isHot = isUb === "true" ? 1 : +0;
+      patientWhere.isUb = { [Op.like]: `%${isHot}%` };
+    }
+
+    const queryOBJ = { ...req.query };
+    const { query, paginate } = await prepareRequest(queryOBJ, Patient);
+
+    const totalPatients: number = await Patient.count({
+      include: [
+        {
+          model: DiagnoseEurope,
+          where: { id: diagnoseId },
+        },
+      ],
+      where: patientWhere,
+    });
+    const patients = await Patient.findAll({
+      include: [
+        {
+          model: DiagnoseEurope,
+          where: { id: diagnoseId },
+          through: { attributes: [] },
+        },
+      ],
+      where: patientWhere,
+      limit: query.limit,
+      offset: query.offset,
+    });
+
+    res.status(200).json({
+      message: "Тухайн оношд хамаарах үйлчлүүлэгч нар",
+      diagnose,
+      patients: {
+        data: patients,
+        paginate: {
+          ...paginate,
+          total: totalPatients,
+        },
+      },
+    });
+  }
+);

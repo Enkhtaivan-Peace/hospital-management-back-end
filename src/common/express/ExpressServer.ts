@@ -11,9 +11,11 @@ import securities from "../security/security";
 import { error } from "../error/error";
 import { diagnoseRoutes } from "../../features/diagnose/diagnose.routes";
 import { patientRoutes } from "../../features/patient/patient.routes";
-import { patientDiagnoseRoutes } from "../../features/patientDiagnose/patientDiagnose.routes";
+import { patientDiagnoseRoutes } from "../../features/patientDiagnose/patientDiagnose.routers";
 import { userRoutes } from "../../features/user/user.routes";
 import { adminRoutes } from "../../features/admin/admin.routes";
+import { diagnoseEuropeRoutes } from "../../features/diagnoseEurope/diagnoseEurope.routes";
+import { patientEuropeDiagnoseRoutes } from "../../features/patientEuropeDiagnose/patientEuropeDiagnose.routers";
 
 export class ExpressServer {
   private app: Express;
@@ -51,8 +53,10 @@ export class ExpressServer {
     adminRoutes(this.app);
     userRoutes(this.app);
     diagnoseRoutes(this.app);
+    diagnoseEuropeRoutes(this.app);
     patientRoutes(this.app);
     patientDiagnoseRoutes(this.app);
+    patientEuropeDiagnoseRoutes(this.app);
     // todoRoutes(this.app)
   }
 

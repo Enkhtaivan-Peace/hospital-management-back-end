@@ -20,7 +20,7 @@ function authenticate(req: Request, res: Response, next: NextFunction): void {
   JWT.verifyToken(token!)
     .then((decoded: Record<string, unknown>) => {
       req.body.authData = decoded;
-      console.log(decoded);
+      // console.log(decoded);
       checkLoggedUser(decoded)
         .then((checkedUser) => {
           const { isAdminUser, loggedUser } = checkedUser;

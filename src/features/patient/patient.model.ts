@@ -11,6 +11,8 @@ import {
 } from "sequelize-typescript";
 import { Diagnose } from "../diagnose/diagnose.model";
 import { PatientDiagnose } from "../patientDiagnose/patientDiagnose.models";
+import { DiagnoseEurope } from "../diagnoseEurope/diagnoseEurope.model";
+import { PatientEuropeDiagnose } from "../patientEuropeDiagnose/patientEuropeDiagnose.models";
 
 @Table({
   timestamps: true,
@@ -79,4 +81,7 @@ export class Patient extends Model {
 
   @BelongsToMany(() => Diagnose, () => PatientDiagnose)
   diagnoses!: Diagnose[];
+
+  @BelongsToMany(() => DiagnoseEurope, () => PatientEuropeDiagnose)
+  europeDiagnoses!: DiagnoseEurope[];
 }
