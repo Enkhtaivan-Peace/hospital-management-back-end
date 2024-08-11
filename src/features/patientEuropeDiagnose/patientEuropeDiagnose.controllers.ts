@@ -6,6 +6,7 @@ import asyncHandler from "express-async-handler";
 import { Patient } from "../patient/patient.model";
 import { Op } from "sequelize";
 import { DiagnoseEurope } from "../diagnoseEurope/diagnoseEurope.model";
+import { Diagnose } from "../diagnose/diagnose.model";
 
 export const addEuropeDiagnosePatient = asyncHandler(
   async (req: Request, res: Response) => {
@@ -56,10 +57,42 @@ export const getPatientEuropeDiagnosesList = asyncHandler(
       res.status(400).json({ message: "patientId дамжуулна уу" });
     }
     const patient = await Patient.findByPk(+patientId!, {
-      include: [DiagnoseEurope], // Include the diagnoses in the response
+      include: [DiagnoseEurope, Diagnose],
     });
     if (patient) {
-      res.status(200).json(patient);
+      const {
+        name,
+        registerNumber,
+        address,
+        isUb,
+        gender,
+        desc,
+        isInControl,
+        createdAt,
+        updatedAt,
+        deletionDate,
+      } = patient;
+      res.status(200).json({
+        data: {
+          patient: {
+            id: patient.id,
+            name,
+            registerNumber,
+            address,
+            isUb,
+            gender,
+            desc,
+            isInControl,
+            createdAt,
+            updatedAt,
+            deletionDate,
+          },
+          diagnoses: {
+            mainDiagnoses: patient.diagnoses,
+            europeDiagnoses: patient.europeDiagnoses,
+          },
+        },
+      });
     } else {
       res.status(404).json({ error: "Patient not found" });
     }

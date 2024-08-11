@@ -6,6 +6,7 @@ import asyncHandler from "express-async-handler";
 import { Patient } from "../patient/patient.model";
 import { Diagnose } from "../diagnose/diagnose.model";
 import { Op } from "sequelize";
+import { DiagnoseEurope } from "../diagnoseEurope/diagnoseEurope.model";
 
 export const addDiagnosePatient = asyncHandler(
   async (req: Request, res: Response) => {
@@ -53,10 +54,43 @@ export const getPatientDiagnosesList = asyncHandler(
       res.status(400).json({ message: "patientId дамжуулна уу" });
     }
     const patient = await Patient.findByPk(+patientId!, {
-      include: [Diagnose], // Include the diagnoses in the response
+      include: [Diagnose, DiagnoseEurope],
     });
+
     if (patient) {
-      res.status(200).json(patient);
+      const {
+        name,
+        registerNumber,
+        address,
+        isUb,
+        gender,
+        desc,
+        isInControl,
+        createdAt,
+        updatedAt,
+        deletionDate,
+      } = patient;
+      res.status(200).json({
+        data: {
+          patient: {
+            id: patient.id,
+            name,
+            registerNumber,
+            address,
+            isUb,
+            gender,
+            desc,
+            isInControl,
+            createdAt,
+            updatedAt,
+            deletionDate,
+          },
+          diagnoses: {
+            mainDiagnoses: patient.diagnoses,
+            europeDiagnoses: patient.europeDiagnoses,
+          },
+        },
+      });
     } else {
       res.status(404).json({ error: "Patient not found" });
     }
@@ -95,23 +129,27 @@ export const getDiagnosePatientsList = asyncHandler(
     }
 
     const queryOBJ = { ...req.query };
-    const { query, paginate } = await prepareRequest(queryOBJ, Patient);
-
-    const totalPatients: number = await Patient.count({
-      include: [
-        {
-          model: Diagnose,
-          where: { id: diagnoseId },
-        },
-      ],
-      where: patientWhere,
+    const includeObj = [
+      {
+        model: Diagnose,
+        where: { id: diagnoseId },
+      },
+    ];
+    const { query, paginate } = await prepareRequest(queryOBJ, Patient, {
+      isSkipCountModel: false,
+      includeObj,
     });
+
     const patients = await Patient.findAll({
       include: [
         {
           model: Diagnose,
           where: { id: diagnoseId },
           through: { attributes: [] },
+        },
+        {
+          model: DiagnoseEurope,
+          required: false,
         },
       ],
       where: patientWhere,
@@ -124,10 +162,7 @@ export const getDiagnosePatientsList = asyncHandler(
       diagnose,
       patients: {
         data: patients,
-        paginate: {
-          ...paginate,
-          total: totalPatients,
-        },
+        paginate,
       },
     });
   }

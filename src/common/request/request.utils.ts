@@ -1,12 +1,21 @@
 import { Op } from "sequelize";
-
+type TOptional = {
+  isSkipCountModel?: boolean;
+  includeObj?: any;
+};
 export async function pagination(
   page: any,
   limit: any,
   model: any,
-  paginateWhere: any
+  paginateWhere: any,
+  options?: TOptional
 ): Promise<any> {
-  const convertedWhere = paginateWhere ? { where: { ...paginateWhere } } : "";
+  const convertedWhere = paginateWhere
+    ? {
+        where: { ...paginateWhere },
+        include: options?.includeObj,
+      }
+    : "";
   // const convertedWhere = { where: {  } }
   const total = await model.count({ ...convertedWhere });
   const pageCount = Math.ceil(total / limit);
@@ -32,7 +41,8 @@ export async function pagination(
 
 export async function prepareRequest(
   queryObj: any = {},
-  model: any
+  model: any,
+  options?: TOptional
 ): Promise<any> {
   const page = parseInt(queryObj.page) || 1;
   const limit = parseInt(queryObj.limit) || 100;
@@ -45,7 +55,7 @@ export async function prepareRequest(
   const filterWhere = search
     ? { [filterFieldName]: { [Op.like]: `%${search}%` } }
     : {};
-  const paginate = await pagination(page, limit, model, filterWhere);
+  const paginate = await pagination(page, limit, model, filterWhere, options);
 
   if (select) select = select.split(" ");
   ["select", "sort", "page", "limit", "search", "searchField"].forEach(
