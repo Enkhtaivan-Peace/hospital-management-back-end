@@ -10,7 +10,6 @@ import {
   updateModel,
 } from "../../utils/crud";
 
-import { slugger } from "../../utils/string";
 import { Patient } from "./patient.model";
 
 export const getPatients = asyncHandler(

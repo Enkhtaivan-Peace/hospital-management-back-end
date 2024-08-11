@@ -131,23 +131,26 @@ export const getEuropeDiagnosePatientsList = asyncHandler(
     }
 
     const queryOBJ = { ...req.query };
-    const { query, paginate } = await prepareRequest(queryOBJ, Patient);
-
-    const totalPatients: number = await Patient.count({
-      include: [
-        {
-          model: DiagnoseEurope,
-          where: { id: diagnoseId },
-        },
-      ],
-      where: patientWhere,
+    const includeObj = [
+      {
+        model: DiagnoseEurope,
+        where: { id: diagnoseId },
+      },
+    ];
+    const { query, paginate } = await prepareRequest(queryOBJ, Patient, {
+      includeObj,
     });
+
     const patients = await Patient.findAll({
       include: [
         {
           model: DiagnoseEurope,
           where: { id: diagnoseId },
           through: { attributes: [] },
+        },
+        {
+          model: Diagnose,
+          required: false,
         },
       ],
       where: patientWhere,
@@ -160,10 +163,7 @@ export const getEuropeDiagnosePatientsList = asyncHandler(
       diagnose,
       patients: {
         data: patients,
-        paginate: {
-          ...paginate,
-          total: totalPatients,
-        },
+        paginate,
       },
     });
   }

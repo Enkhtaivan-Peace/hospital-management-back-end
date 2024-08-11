@@ -136,7 +136,6 @@ export const getDiagnosePatientsList = asyncHandler(
       },
     ];
     const { query, paginate } = await prepareRequest(queryOBJ, Patient, {
-      isSkipCountModel: false,
       includeObj,
     });
 
