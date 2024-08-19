@@ -100,9 +100,9 @@ export const getPatientDiagnosesList = asyncHandler(
 export const getDiagnosePatientsList = asyncHandler(
   async (req: Request, res: Response): Promise<any> => {
     const { diagnoseId } = req.query;
-
+    console.log(req.query);
     if (!diagnoseId) {
-      res.status(400).json({ message: "patientId дамжуулна уу" });
+      res.status(400).json({ message: "diagnoseId дамжуулна уу" });
     }
 
     const diagnose = await Diagnose.findByPk(+diagnoseId!);
@@ -158,10 +158,12 @@ export const getDiagnosePatientsList = asyncHandler(
 
     res.status(200).json({
       message: "Тухайн оношд хамаарах үйлчлүүлэгч нар",
-      diagnose,
-      patients: {
-        data: patients,
-        paginate,
+      data: {
+        diagnose,
+        patients: {
+          data: patients,
+          paginate,
+        },
       },
     });
   }

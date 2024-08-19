@@ -59,6 +59,15 @@ export class Patient extends Model {
   isUb!: boolean;
 
   @Column({
+    type: DataType.STRING(8),
+    allowNull: true,
+    validate: {
+      is: /^[0-9]{8}$/, // Regex for exactly 8 digits
+    },
+  })
+  phone?: string;
+
+  @Column({
     type: DataType.BOOLEAN,
     defaultValue: true,
   })

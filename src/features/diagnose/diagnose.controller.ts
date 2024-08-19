@@ -24,7 +24,6 @@ export const getDiagnoses = asyncHandler(
     const responseData = {
       success,
       message,
-      // statusCode,
       data,
       paginate,
     };
@@ -69,7 +68,6 @@ export const editDiagnoseById = asyncHandler(
   async (req: Request, res: Response): Promise<any> => {
     const { id } = req.params;
     const where = { where: { id } };
-    // const slug = slugger(req.body.name);
     const editedDiagnose = { ...req.body };
 
     const { success, statusCode } = await updateModel(
@@ -83,7 +81,11 @@ export const editDiagnoseById = asyncHandler(
     console.log(Object.keys(editedDiagnose).length === 0);
     return res
       .status(Object.keys(editedDiagnose).length === 0 ? 400 : statusCode)
-      .json(responseData);
+      .json({
+        success,
+        message,
+        data: {},
+      });
   }
 );
 

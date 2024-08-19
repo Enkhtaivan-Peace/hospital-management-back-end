@@ -160,10 +160,12 @@ export const getEuropeDiagnosePatientsList = asyncHandler(
 
     res.status(200).json({
       message: "Тухайн оношд хамаарах үйлчлүүлэгч нар",
-      diagnose,
-      patients: {
-        data: patients,
-        paginate,
+      data: {
+        diagnose,
+        patients: {
+          data: patients,
+          paginate,
+        },
       },
     });
   }

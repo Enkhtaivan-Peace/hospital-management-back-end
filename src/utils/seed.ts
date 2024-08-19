@@ -9,6 +9,8 @@ import { Admin } from "../features/admin/admin.model";
 import { admins } from "./seeds/adminSeeds";
 import { patientEuropeDiagnoses } from "./seeds/patientEuropeDiagnoses";
 import { PatientEuropeDiagnose } from "../features/patientEuropeDiagnose/patientEuropeDiagnose.models";
+import { DiagnoseEurope } from "../features/diagnoseEurope/diagnoseEurope.model";
+import { europeDiagnoses } from "./seeds/diagnoseEuropeSeeds";
 // import { User } from "../features/user/user.model";
 // import { users } from "./seeds/usersSeeds";
 
@@ -131,7 +133,9 @@ export async function runSeeds() {
   // admins.map((admin) => Admin.create(admin));
   // patientSeeds.map((patient) => Patient.create(patient));
   // diagnoseSeeds.map((diagnose) => Diagnose.create(diagnose));
-  // europeDiagnoses.map((europediagnose) => DiagnoseEurope.create(europediagnose));
+  // europeDiagnoses.map((europediagnose) =>
+  //   DiagnoseEurope.create(europediagnose)
+  // );
   // patientToDiagnoses.map((patientToDiagnose) =>
   //   PatientDiagnose.create(patientToDiagnose)
   // );

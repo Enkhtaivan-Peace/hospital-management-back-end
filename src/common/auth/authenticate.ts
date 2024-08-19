@@ -24,7 +24,9 @@ function authenticate(req: Request, res: Response, next: NextFunction): void {
       checkLoggedUser(decoded)
         .then((checkedUser) => {
           const { isAdminUser, loggedUser } = checkedUser;
-          const role: Role = isAdminUser ? loggedUser.data.role : "simple-user";
+          const role: Role = isAdminUser
+            ? loggedUser?.data?.role
+            : "simple-user";
           req.body.loggedAdminOrUserId = loggedUser.data.id;
           req.body.loggedAdminOrUserRole = role;
         })
