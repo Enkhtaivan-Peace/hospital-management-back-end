@@ -11,11 +11,20 @@ import {
 } from "../../utils/crud";
 
 import { Patient } from "./patient.model";
+import { Examination } from "../examination/examination.model";
 
 export const getPatients = asyncHandler(
   async (req: Request, res: Response): Promise<any> => {
     const queryOBJ = { ...req.query };
+
     const { query, paginate } = await prepareRequest(queryOBJ, Patient);
+
+    query["include"] = [
+      {
+        model: Examination,
+      },
+    ];
+    console.log("query", query);
     const { data, success, statusCode, message } = await getModels(
       Patient,
       query

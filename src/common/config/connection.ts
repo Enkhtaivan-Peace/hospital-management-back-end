@@ -8,6 +8,7 @@ import { PatientDiagnose } from "../../features/patientDiagnose/patientDiagnose.
 import { Admin } from "../../features/admin/admin.model";
 import { DiagnoseEurope } from "../../features/diagnoseEurope/diagnoseEurope.model";
 import { PatientEuropeDiagnose } from "../../features/patientEuropeDiagnose/patientEuropeDiagnose.models";
+import { Examination } from "../../features/examination/examination.model";
 
 dotenv.config();
 const connection = new Sequelize({
@@ -25,6 +26,7 @@ const connection = new Sequelize({
     DiagnoseEurope,
     PatientDiagnose,
     PatientEuropeDiagnose,
+    Examination,
   ],
   pool: {
     max: 100,

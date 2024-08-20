@@ -8,11 +8,13 @@ import {
   DeletedAt,
   BeforeValidate,
   BelongsToMany,
+  HasMany,
 } from "sequelize-typescript";
 import { Diagnose } from "../diagnose/diagnose.model";
 import { PatientDiagnose } from "../patientDiagnose/patientDiagnose.models";
 import { DiagnoseEurope } from "../diagnoseEurope/diagnoseEurope.model";
 import { PatientEuropeDiagnose } from "../patientEuropeDiagnose/patientEuropeDiagnose.models";
+import { Examination } from "../examination/examination.model";
 
 @Table({
   timestamps: true,
@@ -75,15 +77,15 @@ export class Patient extends Model {
 
   @Column({
     type: DataType.TEXT,
-    allowNull: false,
+    allowNull: true,
   })
-  desc!: string;
+  desc?: string;
 
   @Column({
     type: DataType.BOOLEAN,
     defaultValue: false,
   })
-  isInControl!: boolean;
+  isInControl?: boolean;
 
   @DeletedAt
   deletionDate!: Date;
@@ -93,4 +95,7 @@ export class Patient extends Model {
 
   @BelongsToMany(() => DiagnoseEurope, () => PatientEuropeDiagnose)
   europeDiagnoses!: DiagnoseEurope[];
+
+  @HasMany(() => Examination)
+  examinations!: Examination[];
 }

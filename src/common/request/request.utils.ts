@@ -10,13 +10,12 @@ export async function pagination(
   paginateWhere: any,
   options?: TOptional
 ): Promise<any> {
-  const convertedWhere = paginateWhere
-    ? {
-        where: { ...paginateWhere },
-        include: options?.includeObj,
-      }
-    : "";
-  // const convertedWhere = { where: {  } }
+  const convertedWhere: any = paginateWhere ? { where: paginateWhere } : {};
+
+  if (options?.includeObj) {
+    convertedWhere["include"] = options.includeObj;
+  }
+
   const total = await model.count({ ...convertedWhere });
   const pageCount = Math.ceil(total / limit);
   const start = (page - 1) * limit + 1;
@@ -49,12 +48,15 @@ export async function prepareRequest(
   const sort = queryObj.sort;
   let select = queryObj.select;
   const search = queryObj.search;
-  // console.log('queryObj', queryObj)
 
+  // search - хайх гэж буй утга
+  // searchField - хайх талбарын нэр
   const filterFieldName = queryObj.search ? queryObj.searchField : "name";
+
   const filterWhere = search
     ? { [filterFieldName]: { [Op.like]: `%${search}%` } }
     : {};
+
   const paginate = await pagination(page, limit, model, filterWhere, options);
 
   if (select) select = select.split(" ");

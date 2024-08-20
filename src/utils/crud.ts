@@ -8,8 +8,8 @@ export async function updateModel(model: any, where: any, newData: any) {
   const updatedModel = await model.update({ ...newData }, { ...where });
   const { success, message } = await isExist(updatedModel);
   const statusCode = await calcStatusCode(updatedModel, success);
-  if (!success) return { success, message, statusCode };
-  return { success, statusCode };
+  // if (!success) return { success, message, statusCode };
+  return { success, statusCode, message };
 }
 
 export async function deleteModel(model: any, where: any) {
