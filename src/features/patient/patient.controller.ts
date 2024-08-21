@@ -24,7 +24,7 @@ export const getPatients = asyncHandler(
         model: Examination,
       },
     ];
-    console.log("query", query);
+
     const { data, success, statusCode, message } = await getModels(
       Patient,
       query

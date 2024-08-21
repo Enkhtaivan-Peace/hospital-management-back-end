@@ -47,11 +47,17 @@ export class Examination extends Model {
 
   @Column({
     type: DataType.ENUM({
-      values: ["blood", "urine", "xray", "ultrasound"],
+      values: ["эсийн", "багажийн", "лабораторын"],
     }),
     allowNull: false,
   })
   type!: string;
+
+  @Column({
+    type: DataType.DATE,
+    allowNull: false,
+  })
+  givenDate!: Date;
 
   @ForeignKey(() => Patient)
   @Column({

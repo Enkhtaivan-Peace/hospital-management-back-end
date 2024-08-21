@@ -59,6 +59,11 @@ export class Patient extends Model {
     defaultValue: true,
   })
   isUb!: boolean;
+  @Column({
+    type: DataType.INTEGER,
+    allowNull: false,
+  })
+  age!: number;
 
   @Column({
     type: DataType.STRING(8),
