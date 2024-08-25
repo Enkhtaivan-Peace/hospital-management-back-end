@@ -72,7 +72,7 @@ export async function calcStatusCode(
   foundModel: any,
   success: boolean
 ): Promise<number> {
-  if (foundModel?.length === 0 || !foundModel) return 404;
+  if (!foundModel) return 404;
   else if (!success) return 500;
   else return 200;
 }
