@@ -6,6 +6,7 @@ import {
   getDiagnosePatientsList,
   getPatientDiagnoses,
   getPatientDiagnosesList,
+  deleteDiagnosePatient,
 } from "./patientDiagnose.controllers";
 const router = Router();
 
@@ -15,6 +16,10 @@ router
 router
   .route("/")
   .post(authenticate, authorization("editor"), addDiagnosePatient);
+router
+  .route("/")
+  .delete(authenticate, authorization("editor"), deleteDiagnosePatient);
+
 router
   .route("/patientDetail")
   .get(authenticate, authorization("editor"), getPatientDiagnosesList);

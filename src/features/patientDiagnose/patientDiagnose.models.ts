@@ -7,7 +7,7 @@ import { DiagnoseEurope } from "../diagnoseEurope/diagnoseEurope.model";
 @Table({
   timestamps: true,
   tableName: "patientDiagnose",
-  paranoid: true,
+  paranoid: false,
 })
 export class PatientDiagnose extends Model {
   @ForeignKey(() => Patient)

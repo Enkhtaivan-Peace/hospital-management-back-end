@@ -1,6 +1,6 @@
 import { Request, Response } from "express";
 import { prepareRequest } from "../../common/request/request.utils";
-import { getModels } from "../../utils/crud";
+import { deleteModel, getModels } from "../../utils/crud";
 import { PatientDiagnose } from "./patientDiagnose.models";
 import asyncHandler from "express-async-handler";
 import { Patient } from "../patient/patient.model";
@@ -10,21 +10,39 @@ import { DiagnoseEurope } from "../diagnoseEurope/diagnoseEurope.model";
 
 export const addDiagnosePatient = asyncHandler(
   async (req: Request, res: Response) => {
-    try {
-      const { patientId, diagnoseId } = req.body;
-      const patient = await Patient.findByPk(patientId);
-      const diagnose = await Diagnose.findByPk(diagnoseId);
+    // try {
+    const { patientId, diagnoseId } = req.body;
+    const patient = await Patient.findByPk(patientId);
+    const diagnose = await Diagnose.findByPk(diagnoseId);
 
-      if (patient && diagnose) {
-        await patient.$add("diagnoses", diagnose);
-        res.status(200).json({ message: "Diagnose added to patient" });
-      } else {
-        res.status(404).json({ error: "Patient or Diagnose not found" });
-      }
-    } catch (error) {
-      console.log(error);
-      res.status(500).json({ error: "Error adding diagnose to patient" });
+    if (patient && diagnose) {
+      await patient.$add("diagnoses", diagnose);
+      res.status(200).json({ message: "Diagnose added to patient" });
+    } else {
+      res.status(404).json({ error: "Patient or Diagnose not found" });
     }
+    // } catch (error) {
+    //   console.log(error);
+    //   res.status(500).json({ error: "Error adding diagnose to patient" });
+    // }
+  }
+);
+
+export const deleteDiagnosePatient = asyncHandler(
+  async (req: Request, res: Response): Promise<any> => {
+    const { patientId, diagnoseId } = req.body;
+
+    const where = { where: { patientId, diagnoseId } };
+    const { success, statusCode } = await deleteModel(PatientDiagnose, where);
+    const message = success
+      ? "Тухайн үйлчлүүлэгчид хамаарах тухайн онош устгагдлаа"
+      : "Тухайн үйлчлүүлэгчид хамаарах тухайн онош устгахад алдаа гарлаа!";
+    const responseData = {
+      success,
+      statusCode,
+      message,
+    };
+    return res.status(statusCode).json(responseData);
   }
 );
 

@@ -48,21 +48,48 @@ export async function prepareRequest(
   const sort = queryObj.sort;
   let select = queryObj.select;
   const search = queryObj.search;
+  const filter = queryObj.filter;
 
   // search - хайх гэж буй утга
   // searchField - хайх талбарын нэр
   const filterFieldName = queryObj.search ? queryObj.searchField : "name";
 
-  const filterWhere = search
-    ? { [filterFieldName]: { [Op.like]: `%${search}%` } }
-    : {};
+  let filterWhere: any = {};
+  // const filterWhere = search
+  //   ? { [filterFieldName]: { [Op.like]: `%${search}%` } }
+  //   : {};
+
+  if (search) {
+    filterWhere = { [filterFieldName]: { [Op.like]: `%${search}%` } };
+  } else {
+    filterWhere = {};
+  }
+
+  if (filter) {
+    // Parse the filter string into key-value pairs
+    const filterParams = filter
+      .replace(/[()]/g, "") // Remove parentheses
+      .split(",") // Split by commas
+      .map((pair: any) => pair.split(":").map((s: any) => s.trim())); // Split by colon and trim spaces
+
+    // Construct the filterWhere clause dynamically
+    filterParams.forEach(([key, value]: any) => {
+      filterWhere[key] = { [Op.eq]: value };
+    });
+  }
 
   const paginate = await pagination(page, limit, model, filterWhere, options);
 
   if (select) select = select.split(" ");
-  ["select", "sort", "page", "limit", "search", "searchField"].forEach(
-    (el) => delete queryObj[el]
-  );
+  [
+    "select",
+    "sort",
+    "page",
+    "limit",
+    "search",
+    "searchField",
+    "filter",
+  ].forEach((el) => delete queryObj[el]);
 
   const whereClause = { ...queryObj };
 

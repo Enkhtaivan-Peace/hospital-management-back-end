@@ -15,7 +15,6 @@ import { Examination } from "./examination.model";
 export const getExaminations = asyncHandler(
   async (req: Request, res: Response): Promise<any> => {
     const queryOBJ = { ...req.query };
-
     const { query, paginate } = await prepareRequest(queryOBJ, Examination);
     const { data, success, statusCode, message } = await getModels(
       Examination,

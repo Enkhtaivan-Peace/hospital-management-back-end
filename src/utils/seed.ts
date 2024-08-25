@@ -11,6 +11,8 @@ import { patientEuropeDiagnoses } from "./seeds/patientEuropeDiagnoses";
 import { PatientEuropeDiagnose } from "../features/patientEuropeDiagnose/patientEuropeDiagnose.models";
 import { DiagnoseEurope } from "../features/diagnoseEurope/diagnoseEurope.model";
 import { europeDiagnoses } from "./seeds/diagnoseEuropeSeeds";
+import { examinations } from "./seeds/examinationSeeds";
+import { Examination } from "../features/examination/examination.model";
 // import { User } from "../features/user/user.model";
 // import { users } from "./seeds/usersSeeds";
 
@@ -129,6 +131,9 @@ function generateUniqueSlug() {
   return slug;
 }
 
+// эхлээд table - үүд sync хийгдсэн байх ёстойг анхаарна уу
+// seed хийх үедээ идэвхжүүлж ашиглана уу
+
 export async function runSeeds() {
   // admins.map((admin) => Admin.create(admin));
   // patientSeeds.map((patient) => Patient.create(patient));
@@ -142,4 +147,5 @@ export async function runSeeds() {
   // patientEuropeDiagnoses.map((patientToEuropeDiagnose) =>
   //   PatientEuropeDiagnose.create(patientToEuropeDiagnose)
   // );
+  // examinations.map((examination) => Examination.create(examination));
 }
