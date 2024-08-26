@@ -17,6 +17,7 @@ import { adminRoutes } from "../../features/admin/admin.routes";
 import { diagnoseEuropeRoutes } from "../../features/diagnoseEurope/diagnoseEurope.routes";
 import { patientEuropeDiagnoseRoutes } from "../../features/patientEuropeDiagnose/patientEuropeDiagnose.routers";
 import { examinationRoutes } from "../../features/examination/examination.routes";
+import { statsRoutes } from "../../features/stats/stat.routes";
 
 export class ExpressServer {
   private app: Express;
@@ -60,6 +61,7 @@ export class ExpressServer {
     patientEuropeDiagnoseRoutes(this.app);
     examinationRoutes(this.app);
     // todoRoutes(this.app)
+    statsRoutes(this.app);
   }
 
   public errorHandlers() {
