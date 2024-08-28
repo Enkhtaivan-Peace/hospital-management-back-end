@@ -7,12 +7,14 @@ import {
   addTanHistory,
   deleteTanHistory,
   editTanHistoryById,
+  getPatientTanHistories,
 } from "./tanHistory.controller";
 const router = Router();
 
 router.route("/").post(authenticate, authorization("editor"), addTanHistory);
 router.route("/").get(authenticate, getTanHistories);
 router.route("/:id").get(authenticate, getTanHistoryById);
+router.route("/patient/:id").get(authenticate, getPatientTanHistories);
 router
   .route("/:id")
   .put(authenticate, authorization("editor"), editTanHistoryById);

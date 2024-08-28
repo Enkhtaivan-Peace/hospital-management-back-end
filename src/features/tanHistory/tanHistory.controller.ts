@@ -51,15 +51,29 @@ export const getTanHistoryById = asyncHandler(
   }
 );
 
+export const getPatientTanHistories = asyncHandler(
+  async (req: Request, res: Response): Promise<any> => {
+    const { id } = req.params;
+    const where = { where: { patientId: id } };
+    const { data, success, statusCode } = await getModels(TanHistory, where);
+    const message = success
+      ? "Тан уусан түүхийн дэлгэрэнгүй"
+      : "Тан уусан түүхийн дэлгэрэнгүйг авахад алдаа гарлаа!";
+    const responseData = { success, message, data };
+    return res.status(statusCode).json(responseData);
+  }
+);
+
 export const addTanHistory = asyncHandler(
   async (req: Request, res: Response): Promise<any> => {
-    const newPatient = req.body;
+    const newHistory = req.body;
+
     const { data, success, statusCode } = await saveModel(
       TanHistory,
-      newPatient
+      newHistory
     );
     const message = success
-      ? "Тан уусан түүхийн амжилттай нэмлээ!"
+      ? "Тан уусан түүх амжилттай нэмлээ!"
       : "Тан уусан түүх нэмэх үйлдэл амжилтгүй!";
     const responseData = {
       data,
@@ -93,7 +107,7 @@ export const deleteTanHistory = asyncHandler(
     const { success, statusCode } = await deleteModel(TanHistory, where);
     const message = success
       ? "Тан уусан түүх устгагдлаа!"
-      : "ан уусан түүх устгахад алдаа гарлаа!";
+      : "Тан уусан түүх устгахад алдаа гарлаа!";
     const responseData = {
       success,
       statusCode,
