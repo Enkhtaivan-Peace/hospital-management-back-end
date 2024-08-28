@@ -12,6 +12,7 @@ import {
 
 import { TanHistory } from "./tanHistory.model";
 import { Patient } from "../patient/patient.model";
+import { Tan } from "../tan/tan.model";
 
 export const getTanHistories = asyncHandler(
   async (req: Request, res: Response): Promise<any> => {
@@ -54,12 +55,23 @@ export const getTanHistoryById = asyncHandler(
 export const getPatientTanHistories = asyncHandler(
   async (req: Request, res: Response): Promise<any> => {
     const { id } = req.params;
-    const where = { where: { patientId: id } };
-    const { data, success, statusCode } = await getModels(TanHistory, where);
+    const queryOBJ = { ...req.query };
+    const { query, paginate } = await prepareRequest(queryOBJ, TanHistory);
+    query["where"] = {
+      patientId: id,
+    };
+    query["include"] = [
+      {
+        model: Tan,
+        attributes: ["id", "name"],
+      },
+    ];
+
+    const { data, success, statusCode } = await getModels(TanHistory, query);
     const message = success
       ? "Тан уусан түүхийн дэлгэрэнгүй"
       : "Тан уусан түүхийн дэлгэрэнгүйг авахад алдаа гарлаа!";
-    const responseData = { success, message, data };
+    const responseData = { success, message, data, paginate };
     return res.status(statusCode).json(responseData);
   }
 );

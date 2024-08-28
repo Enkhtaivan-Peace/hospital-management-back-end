@@ -118,7 +118,7 @@ export const getPatientDiagnosesList = asyncHandler(
 export const getDiagnosePatientsList = asyncHandler(
   async (req: Request, res: Response): Promise<any> => {
     const { diagnoseId } = req.query;
-    console.log(req.query);
+
     if (!diagnoseId) {
       res.status(400).json({ message: "diagnoseId дамжуулна уу" });
     }
@@ -128,7 +128,22 @@ export const getDiagnosePatientsList = asyncHandler(
 
     const patientWhere: any = {};
 
-    const { name, registerNumber, isInControl, gender, isUb } = req.query;
+    const {
+      name,
+      registerNumber,
+      isInControl,
+      gender,
+      isUb,
+      search,
+      searchField,
+    } = req.query;
+
+    if (search && searchField) {
+      patientWhere[`${searchField}`] = {
+        [Op.like]: `%${search}%`,
+      };
+    }
+
     if (name) {
       patientWhere.name = { [Op.like]: `%${name}%` };
     } else if (registerNumber) {
