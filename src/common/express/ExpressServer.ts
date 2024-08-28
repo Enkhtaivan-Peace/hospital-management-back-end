@@ -18,6 +18,8 @@ import { diagnoseEuropeRoutes } from "../../features/diagnoseEurope/diagnoseEuro
 import { patientEuropeDiagnoseRoutes } from "../../features/patientEuropeDiagnose/patientEuropeDiagnose.routers";
 import { examinationRoutes } from "../../features/examination/examination.routes";
 import { statsRoutes } from "../../features/stats/stat.routes";
+import { tanRoutes } from "../../features/tan/tan.routes";
+import { tanHistoryRoutes } from "../../features/tanHistory/tanHistory.routes";
 
 export class ExpressServer {
   private app: Express;
@@ -62,6 +64,8 @@ export class ExpressServer {
     examinationRoutes(this.app);
     // todoRoutes(this.app)
     statsRoutes(this.app);
+    tanRoutes(this.app);
+    tanHistoryRoutes(this.app);
   }
 
   public errorHandlers() {

@@ -4,7 +4,7 @@ export const europeDiagnoses = [
     name: "уушиг",
     description: "уушигны оноштой холбоотой тайлбар",
     createdAt: "2024-08-09T08:57:15.000Z",
-    updatedAt: "2024-08-09T08:57:15.000Z",
+    updatedAt: "2024-08-25T07:09:08.000Z",
     deletedAt: null,
   },
   {
@@ -12,7 +12,7 @@ export const europeDiagnoses = [
     name: "gastirits",
     description: "gastirits оноштой холбоотой тайлбар",
     createdAt: "2024-08-09T08:57:52.000Z",
-    updatedAt: "2024-08-09T08:57:52.000Z",
+    updatedAt: "2024-08-25T07:09:08.000Z",
     deletedAt: null,
   },
   {
@@ -20,7 +20,7 @@ export const europeDiagnoses = [
     name: "панкреатик",
     description: "панкреатик оноштой холбоотой тайлбар",
     createdAt: "2024-08-09T08:58:10.000Z",
-    updatedAt: "2024-08-09T08:58:10.000Z",
+    updatedAt: "2024-08-25T07:09:08.000Z",
     deletedAt: null,
   },
   {
@@ -28,7 +28,15 @@ export const europeDiagnoses = [
     name: "зүрхний бах",
     description: "зүрхний бах оноштой холбоотой тайлбар",
     createdAt: "2024-08-09T08:58:22.000Z",
-    updatedAt: "2024-08-09T08:58:22.000Z",
+    updatedAt: "2024-08-25T07:09:08.000Z",
+    deletedAt: null,
+  },
+  {
+    id: 5,
+    name: "gemoroi",
+    description: "<p>gemoroi taillbar</p>",
+    createdAt: "2024-08-25T07:15:26.000Z",
+    updatedAt: "2024-08-25T07:15:26.000Z",
     deletedAt: null,
   },
 ];

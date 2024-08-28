@@ -19,11 +19,11 @@ export const getPatients = asyncHandler(
 
     const { query, paginate } = await prepareRequest(queryOBJ, Patient);
 
-    query["include"] = [
-      {
-        model: Examination,
-      },
-    ];
+    // query["include"] = [
+    //   {
+    //     model: Examination,
+    //   },
+    // ];
 
     const { data, success, statusCode, message } = await getModels(
       Patient,
