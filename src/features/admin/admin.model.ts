@@ -12,8 +12,12 @@ import {
 import * as bcrypt from "bcrypt";
 
 const emailRegex = /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/;
-const Roles = ["super-admin", "editor", "observer"];
-
+const Roles = ["super-admin", "crud", "editor", "writer", "observer"];
+// super-admin - бүх үйлдэл + admin crud
+// crud - crud үйлдэл
+// editor - create + read + update
+// writer - read + create
+//  observer - read
 @Table({
   timestamps: true,
   tableName: "admin",

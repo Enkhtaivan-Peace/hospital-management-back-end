@@ -12,15 +12,31 @@ const router = Router();
 
 router
   .route("/")
-  .post(authenticate, authorization("editor"), addEuropeDiagnose);
-router.route("/").get(authenticate, getEuropeDiagnoses);
-router.route("/:id").get(authenticate, getEuropeDiagnoseById);
+  .post(
+    authenticate,
+    authorization("crud", "editor", "writer"),
+    addEuropeDiagnose
+  );
+router
+  .route("/")
+  .get(
+    authenticate,
+    authorization("crud", "editor", "writer", "observer"),
+    getEuropeDiagnoses
+  );
 router
   .route("/:id")
-  .put(authenticate, authorization("editor"), editEuropeDiagnoseById);
+  .get(
+    authenticate,
+    authorization("crud", "editor", "writer", "observer"),
+    getEuropeDiagnoseById
+  );
 router
   .route("/:id")
-  .delete(authenticate, authorization("editor"), deleteEuropeDiagnose);
+  .put(authenticate, authorization("crud", "editor"), editEuropeDiagnoseById);
+router
+  .route("/:id")
+  .delete(authenticate, authorization("crud", "editor"), deleteEuropeDiagnose);
 
 export function diagnoseEuropeRoutes(app: Express) {
   app.get("/api/v1/diagnoses/seeds", getEuropeDiagnoseSeeds);

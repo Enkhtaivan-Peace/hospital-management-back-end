@@ -11,16 +11,36 @@ import {
 } from "./tanHistory.controller";
 const router = Router();
 
-router.route("/").post(authenticate, authorization("editor"), addTanHistory);
-router.route("/").get(authenticate, getTanHistories);
-router.route("/:id").get(authenticate, getTanHistoryById);
-router.route("/patient/:id").get(authenticate, getPatientTanHistories);
+router
+  .route("/")
+  .post(authenticate, authorization("crud", "editor"), addTanHistory);
+router
+  .route("/")
+  .get(
+    authenticate,
+    authorization("crud", "editor", "writer", "observer"),
+    getTanHistories
+  );
 router
   .route("/:id")
-  .put(authenticate, authorization("editor"), editTanHistoryById);
+  .get(
+    authenticate,
+    authorization("crud", "editor", "writer", "observer"),
+    getTanHistoryById
+  );
+router
+  .route("/patient/:id")
+  .get(
+    authenticate,
+    authorization("crud", "editor", "writer", "observer"),
+    getPatientTanHistories
+  );
 router
   .route("/:id")
-  .delete(authenticate, authorization("editor"), deleteTanHistory);
+  .put(authenticate, authorization("crud", "editor"), editTanHistoryById);
+router
+  .route("/:id")
+  .delete(authenticate, authorization("crud", "editor"), deleteTanHistory);
 
 export function tanHistoryRoutes(app: Express) {
   app.use("/api/v1/tanHistory", router);

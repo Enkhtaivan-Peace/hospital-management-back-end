@@ -16,7 +16,9 @@ const router = Router();
 router.route("/login").post(adminLogin);
 router.route("/logout").get(logout);
 router.route("/").post(authenticate, authorization("super-admin"), addAdmin);
-router.route("/").get(authenticate, authorization("observer"), getAdmins);
+router
+  .route("/")
+  .get(authenticate, authorization("super-admin", "observer"), getAdmins);
 router
   .route("/:id")
   .get(authenticate, authorization("super-admin"), getAdminById);

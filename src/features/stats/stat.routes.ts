@@ -11,7 +11,7 @@ router
   .route("/home")
   .get(
     authenticate,
-    authorization("super-admin", "editor", "observer"),
+    authorization("crud", "editor", "writer", "observer"),
     getStats
   );
 
@@ -19,14 +19,14 @@ router
   .route("/patient/byMonth")
   .get(
     authenticate,
-    authorization("super-admin", "editor", "observer"),
+    authorization("crud", "editor", "writer", "observer"),
     getPatientPerMonth
   );
 router
   .route("/patient/lastWeek")
   .get(
     authenticate,
-    authorization("super-admin", "editor", "observer"),
+    authorization("crud", "editor", "writer", "observer"),
     getPatientsLastWeek
   );
 

@@ -12,20 +12,40 @@ const router = Router();
 
 router
   .route("/")
-  .get(authenticate, authorization("editor"), getPatientEuropeDiagnoses);
+  .get(
+    authenticate,
+    authorization("crud", "editor", "writer", "observer"),
+    getPatientEuropeDiagnoses
+  );
 router
   .route("/")
-  .post(authenticate, authorization("editor"), addEuropeDiagnosePatient);
+  .post(
+    authenticate,
+    authorization("crud", "editor"),
+    addEuropeDiagnosePatient
+  );
 router
   .route("/")
-  .delete(authenticate, authorization("editor"), deleteEuropeDiagnosePatient);
+  .delete(
+    authenticate,
+    authorization("crud", "editor"),
+    deleteEuropeDiagnosePatient
+  );
 
 router
   .route("/patientDetail")
-  .get(authenticate, authorization("editor"), getPatientEuropeDiagnosesList);
+  .get(
+    authenticate,
+    authorization("crud", "editor", "writer", "observer"),
+    getPatientEuropeDiagnosesList
+  );
 router
   .route("/diagnoseDetail")
-  .get(authenticate, authorization("editor"), getEuropeDiagnosePatientsList);
+  .get(
+    authenticate,
+    authorization("crud", "editor", "writer", "observer"),
+    getEuropeDiagnosePatientsList
+  );
 
 export function patientEuropeDiagnoseRoutes(app: Express) {
   // app.get("/api/v1/courses/seeds", getDiagnoseSeeds);

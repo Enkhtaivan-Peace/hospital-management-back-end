@@ -10,15 +10,29 @@ import {
 } from "./diagnose.controller";
 const router = Router();
 
-router.route("/").post(authenticate, authorization("editor"), addDiagnose);
-router.route("/").get(authenticate, getDiagnoses);
-router.route("/:id").get(authenticate, getDiagnoseById);
+router
+  .route("/")
+  .post(authenticate, authorization("crud", "editor", "writer"), addDiagnose);
+router
+  .route("/")
+  .get(
+    authenticate,
+    authorization("crud", "editor", "writer", "observer"),
+    getDiagnoses
+  );
 router
   .route("/:id")
-  .put(authenticate, authorization("editor"), editDiagnoseById);
+  .get(
+    authenticate,
+    authorization("crud", "editor", "writer", "observer"),
+    getDiagnoseById
+  );
 router
   .route("/:id")
-  .delete(authenticate, authorization("editor"), deleteDiagnose);
+  .put(authenticate, authorization("crud", "editor"), editDiagnoseById);
+router
+  .route("/:id")
+  .delete(authenticate, authorization("crud", "editor"), deleteDiagnose);
 
 export function diagnoseRoutes(app: Express) {
   app.get("/api/v1/diagnoses/seeds", getDiagnoseSeeds);

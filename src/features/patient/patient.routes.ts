@@ -11,15 +11,29 @@ import {
 } from "./patient.controller";
 const router = Router();
 
-router.route("/").post(authenticate, authorization("editor"), addPatient);
-router.route("/").get(authenticate, getPatients);
-router.route("/:id").get(authenticate, getPatientById);
+router
+  .route("/")
+  .post(authenticate, authorization("crud", "editor", "writer"), addPatient);
+router
+  .route("/")
+  .get(
+    authenticate,
+    authorization("crud", "editor", "writer", "observer"),
+    getPatients
+  );
 router
   .route("/:id")
-  .put(authenticate, authorization("editor"), editPatientById);
+  .get(
+    authenticate,
+    authorization("crud", "editor", "writer", "observer"),
+    getPatientById
+  );
 router
   .route("/:id")
-  .delete(authenticate, authorization("editor"), deletePatient);
+  .put(authenticate, authorization("crud", "editor"), editPatientById);
+router
+  .route("/:id")
+  .delete(authenticate, authorization("crud", "editor"), deletePatient);
 
 export function patientRoutes(app: Express) {
   app.get("/api/v1/courses/seeds", getPatientSeeds);

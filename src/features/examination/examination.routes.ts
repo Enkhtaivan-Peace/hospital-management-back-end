@@ -10,15 +10,33 @@ import {
 } from "./examination.controller";
 const router = Router();
 
-router.route("/").post(authenticate, authorization("editor"), addExamination);
-router.route("/").get(authenticate, getExaminations);
-router.route("/:id").get(authenticate, getExaminationById);
+router
+  .route("/")
+  .post(
+    authenticate,
+    authorization("crud", "editor", "writer"),
+    addExamination
+  );
+router
+  .route("/")
+  .get(
+    authenticate,
+    authorization("crud", "editor", "writer", "observer"),
+    getExaminations
+  );
 router
   .route("/:id")
-  .put(authenticate, authorization("editor"), editExaminationById);
+  .get(
+    authenticate,
+    authorization("crud", "editor", "writer", "observer"),
+    getExaminationById
+  );
 router
   .route("/:id")
-  .delete(authenticate, authorization("editor"), deleteExamination);
+  .put(authenticate, authorization("crud", "editor"), editExaminationById);
+router
+  .route("/:id")
+  .delete(authenticate, authorization("crud", "editor"), deleteExamination);
 
 export function examinationRoutes(app: Express) {
   app.use("/api/v1/examinations", router);
