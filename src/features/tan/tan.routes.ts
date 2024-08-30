@@ -10,9 +10,7 @@ import {
 } from "./tan.controller";
 const router = Router();
 
-router
-  .route("/")
-  .post(authenticate, authorization("crud", "editor", "writer"), addTan);
+router.route("/").post(authenticate, authorization("crud", "editor"), addTan);
 router
   .route("/")
   .get(

@@ -12,11 +12,7 @@ const router = Router();
 
 router
   .route("/")
-  .post(
-    authenticate,
-    authorization("crud", "editor", "writer"),
-    addExamination
-  );
+  .post(authenticate, authorization("crud", "editor"), addExamination);
 router
   .route("/")
   .get(
