@@ -19,11 +19,11 @@ import { Patient } from "../patient/patient.model";
   paranoid: false,
 })
 export class TanHistory extends Model {
-  @Length({
-    msg: "Шинжилгээний тайлбар урт 3-5000 урттай байх ёстой",
-    min: 3,
-    max: 5000,
-  })
+  // @Length({
+  //   msg: "Шинжилгээний тайлбар урт 3-5000 урттай байх ёстой",
+  //   min: 3,
+  //   max: 5000,
+  // })
   @Column({
     type: DataType.TEXT,
     allowNull: true,

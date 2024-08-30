@@ -40,11 +40,11 @@ export class DiagnoseHistory extends Model {
   })
   patientId!: number;
 
-  @Length({
-    msg: "Оношийн түүхийн тайлбар урт 3-5000 урттай байх ёстой",
-    min: 3,
-    max: 5000,
-  })
+  //   @Length({
+  //     msg: "Оношийн түүхийн тайлбар урт 3-5000 урттай байх ёстой",
+  //     min: 3,
+  //     max: 5000,
+  //   })
   @Column({
     type: DataType.TEXT,
     allowNull: true,
