@@ -1,0 +1,144 @@
+import { Request, Response } from "express";
+import { prepareRequest } from "../../common/request/request.utils";
+import asyncHandler from "express-async-handler";
+
+import {
+  deleteModel,
+  getModel,
+  getModels,
+  saveModel,
+  updateModel,
+} from "../../utils/crud";
+
+import { DiagnoseHistory } from "./diagnoseHistory.model";
+import { Diagnose } from "../diagnose/diagnose.model";
+import { DiagnoseEurope } from "../diagnoseEurope/diagnoseEurope.model";
+
+export const getDiagnoseHistories = asyncHandler(
+  async (req: Request, res: Response): Promise<any> => {
+    const queryOBJ = { ...req.query };
+    const { query, paginate } = await prepareRequest(queryOBJ, DiagnoseHistory);
+
+    // query["include"] = [
+    //   {
+    //     model: Patient,
+    //     attributes: ["id", "name", "registerNumber"],
+    //   },
+    // ];
+    const { data, success, statusCode, message } = await getModels(
+      DiagnoseHistory,
+      query
+    );
+    const responseData = {
+      success,
+      message,
+      data,
+      paginate,
+    };
+    return res.status(statusCode).json(responseData);
+  }
+);
+
+export const getDiagnoseHistoryById = asyncHandler(
+  async (req: Request, res: Response): Promise<any> => {
+    const { id } = req.params;
+    const where = { where: { id } };
+    const { data, success, statusCode } = await getModel(
+      DiagnoseHistory,
+      where
+    );
+    const message = success
+      ? "Оношийн түүхийн дэлгэрэнгүй"
+      : "Оношийн түүхийн дэлгэрэнгүйг авахад алдаа гарлаа!";
+    const responseData = { success, message, data };
+    return res.status(statusCode).json(responseData);
+  }
+);
+
+export const getPatientDiagnoseHistories = asyncHandler(
+  async (req: Request, res: Response): Promise<any> => {
+    const { id } = req.params;
+    const queryOBJ = { ...req.query };
+    const { query, paginate } = await prepareRequest(queryOBJ, DiagnoseHistory);
+    query["where"] = {
+      patientId: id,
+    };
+    query["include"] = [
+      {
+        model: Diagnose,
+        attributes: ["name"],
+      },
+      {
+        model: DiagnoseEurope,
+        attributes: ["name"],
+      },
+    ];
+
+    query["attributes"] = {
+      exclude: ["diagnoseId", "diagnoseEuropeId", "patientId", "updatedAt"],
+    };
+
+    const { data, success, statusCode } = await getModels(
+      DiagnoseHistory,
+      query
+    );
+    const message = success
+      ? "Оношийн түүхийн дэлгэрэнгүй"
+      : "Оношийн түүхийн дэлгэрэнгүйг авахад алдаа гарлаа!";
+    const responseData = { success, message, data, paginate };
+    return res.status(statusCode).json(responseData);
+  }
+);
+
+export const addDiagnoseHistory = asyncHandler(
+  async (req: Request, res: Response): Promise<any> => {
+    const newHistory = req.body;
+
+    const { data, success, statusCode } = await saveModel(
+      DiagnoseHistory,
+      newHistory
+    );
+    const message = success
+      ? "Оношийн түүх амжилттай нэмлээ!"
+      : "Оношийн түүх нэмэх үйлдэл амжилтгүй!";
+    const responseData = {
+      data,
+      message,
+      success,
+      statusCode,
+    };
+    return res.status(statusCode).json(responseData);
+  }
+);
+
+export const editDiagnoseHistoryById = asyncHandler(
+  async (req: Request, res: Response): Promise<any> => {
+    const { id } = req.params;
+    const where = { where: { id } };
+    const editedExamination = { ...req.body };
+    const { success, statusCode, message } = await updateModel(
+      DiagnoseHistory,
+      where,
+      editedExamination
+    );
+    const responseData = { success, message };
+    return res.status(statusCode).json(responseData);
+  }
+);
+
+export const deleteDiagnoseHistory = asyncHandler(
+  async (req: Request, res: Response): Promise<any> => {
+    const { id } = req.params;
+    const where = { where: { id } };
+    const { success, statusCode } = await deleteModel(DiagnoseHistory, where);
+    const message = success
+      ? "Оношийн түүх устгагдлаа!"
+      : "Оношийн түүх устгахад алдаа гарлаа!";
+    const responseData = {
+      success,
+      statusCode,
+      message,
+    };
+    return res.status(statusCode).json(responseData);
+  }
+);

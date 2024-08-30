@@ -4,9 +4,11 @@ import {
   Column,
   DataType,
   BelongsToMany,
+  HasMany,
 } from "sequelize-typescript";
 import { PatientDiagnose } from "../patientDiagnose/patientDiagnose.models";
 import { Patient } from "../patient/patient.model";
+import { DiagnoseHistory } from "../diagnoseHistory/diagnoseHistory.model";
 
 @Table({
   timestamps: true,
@@ -28,4 +30,7 @@ export class Diagnose extends Model {
 
   @BelongsToMany(() => Patient, () => PatientDiagnose)
   patients!: Patient[];
+
+  @HasMany(() => DiagnoseHistory)
+  diagnoseHistories?: DiagnoseHistory[];
 }

@@ -20,6 +20,7 @@ import { examinationRoutes } from "../../features/examination/examination.routes
 import { statsRoutes } from "../../features/stats/stat.routes";
 import { tanRoutes } from "../../features/tan/tan.routes";
 import { tanHistoryRoutes } from "../../features/tanHistory/tanHistory.routes";
+import { diagnoseHistoryRoutes } from "../../features/diagnoseHistory/diagnoseHistory.routes";
 
 export class ExpressServer {
   private app: Express;
@@ -66,6 +67,7 @@ export class ExpressServer {
     statsRoutes(this.app);
     tanRoutes(this.app);
     tanHistoryRoutes(this.app);
+    diagnoseHistoryRoutes(this.app);
   }
 
   public errorHandlers() {

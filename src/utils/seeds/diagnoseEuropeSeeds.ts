@@ -1,8 +1,8 @@
 export const europeDiagnoses = [
   {
     id: 1,
-    name: "уушиг",
-    description: "уушигны оноштой холбоотой тайлбар",
+    name: "европ онош байхгүй",
+    description: "европ онош байхгүй",
     createdAt: "2024-08-09T08:57:15.000Z",
     updatedAt: "2024-08-25T07:09:08.000Z",
     deletedAt: null,
@@ -37,6 +37,14 @@ export const europeDiagnoses = [
     description: "<p>gemoroi taillbar</p>",
     createdAt: "2024-08-25T07:15:26.000Z",
     updatedAt: "2024-08-25T07:15:26.000Z",
+    deletedAt: null,
+  },
+  {
+    id: 6,
+    name: "уушиг",
+    description: "уушигны оноштой холбоотой тайлбар",
+    createdAt: "2024-08-26T08:57:15.000Z",
+    updatedAt: "2024-08-26T07:09:08.000Z",
     deletedAt: null,
   },
 ];

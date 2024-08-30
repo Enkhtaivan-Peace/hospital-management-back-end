@@ -13,6 +13,8 @@ import { DiagnoseEurope } from "../features/diagnoseEurope/diagnoseEurope.model"
 import { europeDiagnoses } from "./seeds/diagnoseEuropeSeeds";
 import { examinations } from "./seeds/examinationSeeds";
 import { Examination } from "../features/examination/examination.model";
+import { tans } from "./seeds/tanSeeds";
+import { Tan } from "../features/tan/tan.model";
 // import { User } from "../features/user/user.model";
 // import { users } from "./seeds/usersSeeds";
 
@@ -148,4 +150,5 @@ export async function runSeeds() {
   //   PatientEuropeDiagnose.create(patientToEuropeDiagnose)
   // );
   // examinations.map((examination) => Examination.create(examination));
+  // tans.map((tan) => Tan.create(tan));
 }

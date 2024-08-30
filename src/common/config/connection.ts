@@ -11,6 +11,7 @@ import { PatientEuropeDiagnose } from "../../features/patientEuropeDiagnose/pati
 import { Examination } from "../../features/examination/examination.model";
 import { Tan } from "../../features/tan/tan.model";
 import { TanHistory } from "../../features/tanHistory/tanHistory.model";
+import { DiagnoseHistory } from "../../features/diagnoseHistory/diagnoseHistory.model";
 
 dotenv.config();
 const connection = new Sequelize({
@@ -31,6 +32,7 @@ const connection = new Sequelize({
     Examination,
     Tan,
     TanHistory,
+    DiagnoseHistory,
   ],
   pool: {
     max: 100,

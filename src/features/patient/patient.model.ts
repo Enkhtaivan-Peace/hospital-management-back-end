@@ -16,6 +16,7 @@ import { DiagnoseEurope } from "../diagnoseEurope/diagnoseEurope.model";
 import { PatientEuropeDiagnose } from "../patientEuropeDiagnose/patientEuropeDiagnose.models";
 import { Examination } from "../examination/examination.model";
 import { TanHistory } from "../tanHistory/tanHistory.model";
+import { DiagnoseHistory } from "../diagnoseHistory/diagnoseHistory.model";
 
 @Table({
   timestamps: true,
@@ -104,6 +105,10 @@ export class Patient extends Model {
 
   @HasMany(() => Examination)
   examinations!: Examination[];
+
   @HasMany(() => TanHistory)
   tanHistories?: TanHistory[];
+
+  @HasMany(() => DiagnoseHistory)
+  diagnoseHistories?: DiagnoseHistory[];
 }
