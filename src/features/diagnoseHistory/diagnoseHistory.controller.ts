@@ -142,3 +142,26 @@ export const deleteDiagnoseHistory = asyncHandler(
     return res.status(statusCode).json(responseData);
   }
 );
+
+export const deleteDiagnoseHistories = asyncHandler(
+  async (req: Request, res: Response): Promise<any> => {
+    const { diagnoseId } = req.query;
+
+    const hariu = await DiagnoseHistory.destroy({
+      where: {
+        diagnoseId,
+      },
+    });
+
+    const message = hariu
+      ? "Оношийн түүхүүд устгагдлаа!"
+      : "Оношийн түүхүүд устгахад алдаа гарлаа!";
+    const responseData: any = {
+      success: hariu === 0,
+      statusCode: hariu === 0 ? 500 : 200,
+      message,
+    };
+
+    return res.status(responseData.statusCode).json(responseData);
+  }
+);

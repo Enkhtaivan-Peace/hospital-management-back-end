@@ -8,6 +8,7 @@ import {
   deleteDiagnoseHistory,
   editDiagnoseHistoryById,
   getPatientDiagnoseHistories,
+  deleteDiagnoseHistories,
 } from "./diagnoseHistory.controller";
 const router = Router();
 
@@ -41,6 +42,13 @@ router
 router
   .route("/:id")
   .delete(authenticate, authorization("crud", "editor"), deleteDiagnoseHistory);
+router
+  .route("/")
+  .delete(
+    authenticate,
+    authorization("crud", "editor"),
+    deleteDiagnoseHistories
+  );
 
 export function diagnoseHistoryRoutes(app: Express) {
   app.use("/api/v1/diagnoseHistory", router);

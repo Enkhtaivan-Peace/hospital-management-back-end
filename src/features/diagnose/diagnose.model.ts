@@ -31,6 +31,9 @@ export class Diagnose extends Model {
   @BelongsToMany(() => Patient, () => PatientDiagnose)
   patients!: Patient[];
 
-  @HasMany(() => DiagnoseHistory)
+  @HasMany(() => DiagnoseHistory, {
+    onDelete: "CASCADE",
+    onUpdate: "CASCADE",
+  })
   diagnoseHistories?: DiagnoseHistory[];
 }

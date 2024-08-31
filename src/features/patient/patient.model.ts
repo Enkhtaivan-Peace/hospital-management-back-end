@@ -103,12 +103,21 @@ export class Patient extends Model {
   @BelongsToMany(() => DiagnoseEurope, () => PatientEuropeDiagnose)
   europeDiagnoses!: DiagnoseEurope[];
 
-  @HasMany(() => Examination)
+  @HasMany(() => Examination, {
+    onDelete: "CASCADE",
+    onUpdate: "CASCADE",
+  })
   examinations!: Examination[];
 
-  @HasMany(() => TanHistory)
+  @HasMany(() => TanHistory, {
+    onDelete: "CASCADE",
+    onUpdate: "CASCADE",
+  })
   tanHistories?: TanHistory[];
 
-  @HasMany(() => DiagnoseHistory)
+  @HasMany(() => DiagnoseHistory, {
+    onDelete: "CASCADE",
+    onUpdate: "CASCADE",
+  })
   diagnoseHistories?: DiagnoseHistory[];
 }
