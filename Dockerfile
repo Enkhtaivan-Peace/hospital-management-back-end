@@ -1,33 +1,20 @@
-FROM node:18 AS deps
-WORKDIR /app
-COPY package*.json .
-RUN npm install
+# Use an official Node.js runtime as a parent image
+FROM node:20
 
-FROM node:18 AS builder
-WORKDIR /app
-COPY . ./
-RUN rm -rf node_modules
-COPY --from=deps /app/node_modules ./node_modules
-RUN npm run build
+# Set the working directory inside the container
+WORKDIR /usr/src/app
 
-FROM node:18
-WORKDIR /app
-COPY --from=builder /app/node_modules ./node_modules
-COPY --from=builder /app/build ./build
-COPY --from=builder /app/.env .
-RUN npm install -g sequelize-cli
+# Copy package.json and package-lock.json to the container
+COPY package*.json ./
 
-CMD ["node", "./build/main.js"]
+# Install dependencies
+RUN npm install --production
 
+# Copy the rest of the application code to the container
+COPY . .
 
-FROM node:alpine
+# Expose the port that the app runs on
+EXPOSE 8000
 
-# WORKDIR /usr/src/app
-
-WORKDIR /app
-
-COPY ./package.json ./
-RUN npm install
-# COPY ./src/main.js ./
-
-CMD ["npm","start"]
+# Run the app
+CMD ["npm", "start"]

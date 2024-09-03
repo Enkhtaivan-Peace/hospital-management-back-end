@@ -47,6 +47,7 @@ export class ExpressServer {
 
   public middlewares() {
     // cache()
+    this.app.set("trust proxy", 1); // 1 indicates the first proxy in front of your app
     file(this.app, express);
     logger(this.app);
     globalCors(this.app);

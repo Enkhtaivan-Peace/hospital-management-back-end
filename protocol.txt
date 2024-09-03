@@ -9,3 +9,8 @@ HOST=localhost
 PORT=8001
 ACCESS_TOKEN_SECRET=10BramidaSecret!99950869@phillAnderson
 REFRESH_TOKEN_SECRET=10bradimdaRefresh99950869@
+
+
+// production:
+    mysql: user => uname: hospital_management
+                   pass: Weib8xuv
