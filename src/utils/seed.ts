@@ -15,6 +15,8 @@ import { examinations } from "./seeds/examinationSeeds";
 import { Examination } from "../features/examination/examination.model";
 import { tans } from "./seeds/tanSeeds";
 import { Tan } from "../features/tan/tan.model";
+import { tanHistorySeeds } from "./seeds/tanHistorySeeds";
+import { TanHistory } from "../features/tanHistory/tanHistory.model";
 // import { User } from "../features/user/user.model";
 // import { users } from "./seeds/usersSeeds";
 
@@ -151,4 +153,5 @@ export async function runSeeds() {
   // );
   // examinations.map((examination) => Examination.create(examination));
   // tans.map((tan) => Tan.create(tan));
+  // tanHistorySeeds.map((tHistory) => TanHistory.create(tHistory));
 }

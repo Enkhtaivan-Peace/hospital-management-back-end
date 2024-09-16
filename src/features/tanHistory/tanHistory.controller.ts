@@ -11,7 +11,6 @@ import {
 } from "../../utils/crud";
 
 import { TanHistory } from "./tanHistory.model";
-import { Patient } from "../patient/patient.model";
 import { Tan } from "../tan/tan.model";
 
 export const getTanHistories = asyncHandler(
@@ -25,17 +24,17 @@ export const getTanHistories = asyncHandler(
     //     attributes: ["id", "name", "registerNumber"],
     //   },
     // ];
-    const { data, success, statusCode, message } = await getModels(
-      TanHistory,
-      query
-    );
-    const responseData = {
-      success,
-      message,
-      data,
-      paginate,
-    };
-    return res.status(statusCode).json(responseData);
+    // const { data, success, statusCode, message } = await getModels(
+    //   TanHistory,
+    //   query
+    // );
+    // const responseData = {
+    //   success,
+    //   message,
+    //   data,
+    //   paginate,
+    // };
+    // return res.status(statusCode).json(responseData);
   }
 );
 
@@ -71,8 +70,41 @@ export const getPatientTanHistories = asyncHandler(
     const message = success
       ? "Тан уусан түүхийн дэлгэрэнгүй"
       : "Тан уусан түүхийн дэлгэрэнгүйг авахад алдаа гарлаа!";
-    const responseData = { success, message, data, paginate };
+    const formattedData = formatTanHistories(data);
+    const responseData = { success, message, data: formattedData, paginate };
     return res.status(statusCode).json(responseData);
+    // console.log(queryOBJ.sort);
+    // const page = 1; // Current page number
+    // const pageSize = 10; // Number of items per page
+    // const offset = (page - 1) * pageSize; // Calculate offset
+
+    // Assuming TanHistory is your Sequelize model
+    // TanHistory.findAll({
+    //   where: {
+    //     // Apply any filters if needed, e.g., patientId
+    //     patientId: 20,
+    //   },
+    //   attributes: ["id", "desc", "tanId", "createdAt"],
+    //   include: [
+    //     {
+    //       model: Tan, // Assuming Tan is associated with TanHistory
+    //       attributes: ["name"], // Include tan name
+    //     },
+    //   ],
+    //   order: [["createdAt", "ASC"]], // Sort by createdAt date
+    //   limit: pageSize, // Limit the results per page
+    //   offset: offset, // Offset for pagination
+    // })
+    //   .then((results) => {
+    //     // Process the results to group by date
+    //     const formattedData = formatTanHistories(results);
+    //     return res.status(200).json({ data: formattedData });
+    //   })
+    //   .catch((e: any) => {
+    //     return res
+    //       .status(500)
+    //       .json({ success: false, message: "алдаа гарлаа" });
+    //   });
   }
 );
 
@@ -128,3 +160,29 @@ export const deleteTanHistory = asyncHandler(
     return res.status(statusCode).json(responseData);
   }
 );
+
+// Helper function to format the tanHistories data by date
+function formatTanHistories(tanHistories: any) {
+  return tanHistories.reduce((acc: any, tanHistory: any) => {
+    // Extract the date part from the createdAt field
+    const date = new Date(tanHistory.createdAt).toISOString().split("T")[0];
+
+    // If the date doesn't exist in the accumulator, create an empty array
+    if (!acc[date]) {
+      acc[date] = [];
+    }
+
+    // Push the current tanHistory into the array for the specific date
+    acc[date].push({
+      id: tanHistory.id,
+      desc: tanHistory.desc,
+      tan: {
+        id: tanHistory.tanId,
+        name: tanHistory.tan.name,
+      },
+      createdAt: tanHistory.createdAt,
+    });
+
+    return acc;
+  }, {}); // Initialize the accumulator as an empty object
+}
