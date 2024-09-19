@@ -94,6 +94,12 @@ export class Patient extends Model {
   })
   isInControl?: boolean;
 
+  @Column({
+    type: DataType.TEXT,
+    defaultValue: false,
+  })
+  visitedDates?: string;
+
   @DeletedAt
   deletionDate!: Date;
 

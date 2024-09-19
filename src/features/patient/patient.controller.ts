@@ -12,6 +12,7 @@ import {
 
 import { Patient } from "./patient.model";
 import { Examination } from "../examination/examination.model";
+import { Diagnose } from "../diagnose/diagnose.model";
 
 export const getPatients = asyncHandler(
   async (req: Request, res: Response): Promise<any> => {
@@ -24,6 +25,8 @@ export const getPatients = asyncHandler(
     //     model: Examination,
     //   },
     // ];
+
+    // query["include"] = [Examination, Diagnose];
 
     const { data, success, statusCode, message } = await getModels(
       Patient,
