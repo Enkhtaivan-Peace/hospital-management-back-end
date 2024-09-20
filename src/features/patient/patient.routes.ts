@@ -8,6 +8,8 @@ import {
   deletePatient,
   editPatientById,
   getPatientSeeds,
+  getPatientsByMonth,
+  getPatientsMonthByDay,
 } from "./patient.controller";
 const router = Router();
 
@@ -20,6 +22,20 @@ router
     authenticate,
     authorization("crud", "editor", "writer", "observer"),
     getPatients
+  );
+router
+  .route("/byMonth")
+  .get(
+    authenticate,
+    authorization("crud", "editor", "writer", "observer"),
+    getPatientsByMonth
+  );
+router
+  .route("/byMonthByDay")
+  .get(
+    authenticate,
+    authorization("crud", "editor", "writer", "observer"),
+    getPatientsMonthByDay
   );
 router
   .route("/:id")

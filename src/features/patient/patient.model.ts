@@ -96,7 +96,7 @@ export class Patient extends Model {
 
   @Column({
     type: DataType.TEXT,
-    defaultValue: false,
+    defaultValue: null,
   })
   visitedDates?: string;
 
