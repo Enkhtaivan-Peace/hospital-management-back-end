@@ -17,6 +17,7 @@ import { PatientEuropeDiagnose } from "../patientEuropeDiagnose/patientEuropeDia
 import { Examination } from "../examination/examination.model";
 import { TanHistory } from "../tanHistory/tanHistory.model";
 import { DiagnoseHistory } from "../diagnoseHistory/diagnoseHistory.model";
+import { HospitalService } from "../hospitalService/hospitalService.model";
 
 @Table({
   timestamps: true,
@@ -126,4 +127,10 @@ export class Patient extends Model {
     onUpdate: "CASCADE",
   })
   diagnoseHistories?: DiagnoseHistory[];
+
+  @HasMany(() => HospitalService, {
+    onDelete: "CASCADE",
+    onUpdate: "CASCADE",
+  })
+  services?: HospitalService[];
 }

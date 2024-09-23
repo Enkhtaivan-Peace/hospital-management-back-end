@@ -10,6 +10,7 @@ import {
   getPatientSeeds,
   getPatientsByMonth,
   getPatientsMonthByDay,
+  getPatientsByMonthCategorizedByAge,
 } from "./patient.controller";
 const router = Router();
 
@@ -29,6 +30,13 @@ router
     authenticate,
     authorization("crud", "editor", "writer", "observer"),
     getPatientsByMonth
+  );
+router
+  .route("/byMonth/categorizedByAge")
+  .get(
+    authenticate,
+    authorization("crud", "editor", "writer", "observer"),
+    getPatientsByMonthCategorizedByAge
   );
 router
   .route("/byMonthByDay")
