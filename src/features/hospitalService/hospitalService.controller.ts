@@ -112,7 +112,6 @@ export const getServicesByMonth = asyncHandler(
     const query = { ...req.query };
     const minDate = query.min;
     const maxDate = query.max;
-    const isFirstTime = req.query.firstTime === "true";
     if (!minDate || !maxDate) {
       return res.status(400).json({
         message: "min date болон max date - ийг явуулна уу",
@@ -130,10 +129,8 @@ export const getServicesByMonth = asyncHandler(
           },
         ],
       },
+      type: req.query.type,
     };
-    if (req.query.firstTime === "true") {
-      whereCondition.visitedDates = { [Op.is]: null };
-    }
 
     const patientsByMonth = await HospitalService.findAll({
       attributes: [
@@ -176,8 +173,10 @@ export const getServicesMonthByDay = async (req: Request, res: Response) => {
       [Op.gte]: startDate,
       [Op.lte]: endDate,
     },
-    // type,
   };
+  if (req.query.type) {
+    whereCondition["type"] = req.query.type;
+  }
 
   try {
     // Fetch patient counts grouped by date
@@ -817,38 +816,49 @@ export const getServicesByMonthCategorizedByAge = asyncHandler(
         ],
       },
     };
-    if (req.query.firstTime === "true") {
-      whereCondition.visitedDates = { [Op.is]: null };
+    if (req.query.type) {
+      whereCondition.type = req.query.type;
     }
     // Create a query to categorize patients by month and age group
     const patientsByMonth = await HospitalService.findAll({
       attributes: [
         // Group by formatted month
-        [fn("DATE_FORMAT", col("createdAt"), "%Y-%m"), "month"],
+        [fn("DATE_FORMAT", col("HospitalService.createdAt"), "%Y-%m"), "month"],
         // Group by age categories
         [
           literal(`
             CASE
-              WHEN age >= 0 AND age < 10 THEN '0-9'
-              WHEN age >= 10 AND age < 20 THEN '10-19'
-              WHEN age >= 20 AND age < 30 THEN '20-29'
-              WHEN age >= 30 AND age < 40 THEN '30-39'
-              WHEN age >= 40 AND age < 50 THEN '40-49'
-              WHEN age >= 50 AND age < 60 THEN '50-59'
-              WHEN age >= 60 AND age < 70 THEN '60-69'
-              WHEN age >= 70 AND age < 80 THEN '70-79'
-              WHEN age >= 80 AND age < 90 THEN '80-89'
-              WHEN age >= 90 THEN '90+'
+             WHEN Patient.age >= 0 AND Patient.age < 10 THEN '0-9'
+              WHEN Patient.age >= 10 AND Patient.age < 20 THEN '10-19'
+              WHEN Patient.age >= 20 AND Patient.age < 30 THEN '20-29'
+              WHEN Patient.age >= 30 AND Patient.age < 40 THEN '30-39'
+              WHEN Patient.age >= 40 AND Patient.age < 50 THEN '40-49'
+              WHEN Patient.age >= 50 AND Patient.age < 60 THEN '50-59'
+              WHEN Patient.age >= 60 AND Patient.age < 70 THEN '60-69'
+              WHEN Patient.age >= 70 AND Patient.age < 80 THEN '70-79'
+              WHEN Patient.age >= 80 AND Patient.age < 90 THEN '80-89'
+              WHEN Patient.age >= 90 THEN '90+'
               ELSE 'UNKNOWN'
             END
           `),
           "ageGroup",
         ],
-        [fn("COUNT", col("id")), "patientCount"],
+        [fn("COUNT", col("HospitalService.id")), "patientCount"],
       ],
       where: whereCondition,
-      group: [fn("DATE_FORMAT", col("createdAt"), "%Y-%m"), "ageGroup"], // Group by month and age group
-      order: [[fn("DATE_FORMAT", col("createdAt"), "%Y-%m"), "ASC"]], // Order by month
+      include: [
+        {
+          model: Patient,
+          attributes: ["age"],
+        },
+      ],
+      group: [
+        fn("DATE_FORMAT", col("HospitalService.createdAt"), "%Y-%m"),
+        "ageGroup",
+      ], // Group by month and age group
+      order: [
+        [fn("DATE_FORMAT", col("HospitalService.createdAt"), "%Y-%m"), "ASC"],
+      ], // Order by month
     });
 
     const patients = patientsByMonth.map((patient) => ({
