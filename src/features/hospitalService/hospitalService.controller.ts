@@ -13,6 +13,7 @@ import {
 import { HospitalService } from "./hospitalService.model";
 import { col, fn, literal, Op, Sequelize } from "sequelize";
 import dayjs from "dayjs";
+import { Patient } from "../patient/patient.model";
 
 export const getServices = asyncHandler(
   async (req: Request, res: Response): Promise<any> => {
@@ -175,29 +176,613 @@ export const getServicesMonthByDay = async (req: Request, res: Response) => {
       [Op.gte]: startDate,
       [Op.lte]: endDate,
     },
+    // type,
   };
-  if (req.query.firstTime === "true") {
-    whereCondition.visitedDates = { [Op.is]: null };
-  }
+
   try {
     // Fetch patient counts grouped by date
-    const patientsCount = await HospitalService.findAll({
+    const servicesCount = await HospitalService.findAll({
       where: whereCondition,
       attributes: [
-        [Sequelize.fn("DATE", Sequelize.col("createdAt")), "date"], // Group by date
-        [Sequelize.fn("COUNT", Sequelize.col("id")), "count"], // Count patients per date
+        [
+          Sequelize.fn("DATE", Sequelize.col("HospitalService.createdAt")),
+          "date",
+        ], // Group by date
+        // Count male patients
+        [
+          Sequelize.fn(
+            "SUM",
+            Sequelize.literal(
+              `CASE WHEN patient.gender = true THEN 1 ELSE 0 END`
+            )
+          ),
+          "maleCount",
+        ],
+        // Count female patients
+        [
+          Sequelize.fn(
+            "SUM",
+            Sequelize.literal(
+              `CASE WHEN patient.gender = false THEN 1 ELSE 0 END`
+            )
+          ),
+          "femaleCount",
+        ],
+        // Total count of patients
+        [Sequelize.fn("COUNT", Sequelize.col("HospitalService.id")), "count"],
+        // Count of firstTime services
+        [
+          Sequelize.fn(
+            "SUM",
+            Sequelize.literal(
+              `CASE WHEN HospitalService.type = 'firstTime' THEN 1 ELSE 0 END`
+            )
+          ),
+          "firstTimeCount",
+        ],
+        // Count of reTime services
+        [
+          Sequelize.fn(
+            "SUM",
+            Sequelize.literal(
+              `CASE WHEN HospitalService.type = 'reTime' THEN 1 ELSE 0 END`
+            )
+          ),
+          "reTimeCount",
+        ],
+        // Count of services for patients in control
+        [
+          Sequelize.fn(
+            "SUM",
+            Sequelize.literal(
+              `CASE WHEN patient.isInControl = true THEN 1 ELSE 0 END`
+            )
+          ),
+          "inControlCount",
+        ],
+        // Count of services by age groups
+        [
+          Sequelize.fn(
+            "SUM",
+            Sequelize.literal(`CASE WHEN patient.age = 1 THEN 1 ELSE 0 END`)
+          ),
+          "age_1",
+        ],
+        [
+          Sequelize.fn(
+            "SUM",
+            Sequelize.literal(
+              `CASE WHEN patient.age BETWEEN 1 AND 4 THEN 1 ELSE 0 END`
+            )
+          ),
+          "age_1_4",
+        ],
+        [
+          Sequelize.fn(
+            "SUM",
+            Sequelize.literal(
+              `CASE WHEN patient.age BETWEEN 5 AND 9 THEN 1 ELSE 0 END`
+            )
+          ),
+          "age_5_9",
+        ],
+        [
+          Sequelize.fn(
+            "SUM",
+            Sequelize.literal(
+              `CASE WHEN patient.age BETWEEN 10 AND 14 THEN 1 ELSE 0 END`
+            )
+          ),
+          "age_10_14",
+        ],
+        [
+          Sequelize.fn(
+            "SUM",
+            Sequelize.literal(
+              `CASE WHEN patient.age BETWEEN 15 AND 19 THEN 1 ELSE 0 END`
+            )
+          ),
+          "age_15_19",
+        ],
+        [
+          Sequelize.fn(
+            "SUM",
+            Sequelize.literal(
+              `CASE WHEN patient.age BETWEEN 20 AND 24 THEN 1 ELSE 0 END`
+            )
+          ),
+          "age_20_24",
+        ],
+        [
+          Sequelize.fn(
+            "SUM",
+            Sequelize.literal(
+              `CASE WHEN patient.age BETWEEN 25 AND 29 THEN 1 ELSE 0 END`
+            )
+          ),
+          "age_25_29",
+        ],
+        [
+          Sequelize.fn(
+            "SUM",
+            Sequelize.literal(
+              `CASE WHEN patient.age BETWEEN 30 AND 34 THEN 1 ELSE 0 END`
+            )
+          ),
+          "age_30_34",
+        ],
+        [
+          Sequelize.fn(
+            "SUM",
+            Sequelize.literal(
+              `CASE WHEN patient.age BETWEEN 35 AND 39 THEN 1 ELSE 0 END`
+            )
+          ),
+          "age_35_39",
+        ],
+        [
+          Sequelize.fn(
+            "SUM",
+            Sequelize.literal(
+              `CASE WHEN patient.age BETWEEN 40 AND 44 THEN 1 ELSE 0 END`
+            )
+          ),
+          "age_40_44",
+        ],
+        [
+          Sequelize.fn(
+            "SUM",
+            Sequelize.literal(
+              `CASE WHEN patient.age BETWEEN 45 AND 49 THEN 1 ELSE 0 END`
+            )
+          ),
+          "age_45_49",
+        ],
+        [
+          Sequelize.fn(
+            "SUM",
+            Sequelize.literal(
+              `CASE WHEN patient.age BETWEEN 50 AND 54 THEN 1 ELSE 0 END`
+            )
+          ),
+          "age_50_54",
+        ],
+        [
+          Sequelize.fn(
+            "SUM",
+            Sequelize.literal(
+              `CASE WHEN patient.age BETWEEN 55 AND 59 THEN 1 ELSE 0 END`
+            )
+          ),
+          "age_55_59",
+        ],
+        [
+          Sequelize.fn(
+            "SUM",
+            Sequelize.literal(
+              `CASE WHEN patient.age BETWEEN 60 AND 64 THEN 1 ELSE 0 END`
+            )
+          ),
+          "age_60_64",
+        ],
+        [
+          Sequelize.fn(
+            "SUM",
+            Sequelize.literal(`CASE WHEN patient.age >= 65 THEN 1 ELSE 0 END`)
+          ),
+          "age_65_plus",
+        ],
+
+        // Count male patients in each age group
+        [
+          Sequelize.fn(
+            "SUM",
+            Sequelize.literal(
+              `CASE WHEN patient.gender = true AND patient.age <= 1 THEN 1 ELSE 0 END`
+            )
+          ),
+          "male_age_0_1",
+        ],
+        [
+          Sequelize.fn(
+            "SUM",
+            Sequelize.literal(
+              `CASE WHEN patient.gender = true AND patient.age BETWEEN 1 AND 4 THEN 1 ELSE 0 END`
+            )
+          ),
+          "male_age_1_4",
+        ],
+        [
+          Sequelize.fn(
+            "SUM",
+            Sequelize.literal(
+              `CASE WHEN patient.gender = true AND patient.age BETWEEN 5 AND 9 THEN 1 ELSE 0 END`
+            )
+          ),
+          "male_age_5_9",
+        ],
+        [
+          Sequelize.fn(
+            "SUM",
+            Sequelize.literal(
+              `CASE WHEN patient.gender = true AND patient.age BETWEEN 10 AND 14 THEN 1 ELSE 0 END`
+            )
+          ),
+          "male_age_10_14",
+        ],
+        [
+          Sequelize.fn(
+            "SUM",
+            Sequelize.literal(
+              `CASE WHEN patient.gender = true AND patient.age BETWEEN 15 AND 19 THEN 1 ELSE 0 END`
+            )
+          ),
+          "male_age_15_19",
+        ],
+        [
+          Sequelize.fn(
+            "SUM",
+            Sequelize.literal(
+              `CASE WHEN patient.gender = true AND patient.age BETWEEN 20 AND 24 THEN 1 ELSE 0 END`
+            )
+          ),
+          "male_age_20_24",
+        ],
+        [
+          Sequelize.fn(
+            "SUM",
+            Sequelize.literal(
+              `CASE WHEN patient.gender = true AND patient.age BETWEEN 25 AND 29 THEN 1 ELSE 0 END`
+            )
+          ),
+          "male_age_25_29",
+        ],
+        [
+          Sequelize.fn(
+            "SUM",
+            Sequelize.literal(
+              `CASE WHEN patient.gender = true AND patient.age BETWEEN 30 AND 34 THEN 1 ELSE 0 END`
+            )
+          ),
+          "male_age_30_34",
+        ],
+        [
+          Sequelize.fn(
+            "SUM",
+            Sequelize.literal(
+              `CASE WHEN patient.gender = true AND patient.age BETWEEN 35 AND 39 THEN 1 ELSE 0 END`
+            )
+          ),
+          "male_age_35_39",
+        ],
+        [
+          Sequelize.fn(
+            "SUM",
+            Sequelize.literal(
+              `CASE WHEN patient.gender = true AND patient.age BETWEEN 40 AND 44 THEN 1 ELSE 0 END`
+            )
+          ),
+          "male_age_40_44",
+        ],
+        [
+          Sequelize.fn(
+            "SUM",
+            Sequelize.literal(
+              `CASE WHEN patient.gender = true AND patient.age BETWEEN 45 AND 49 THEN 1 ELSE 0 END`
+            )
+          ),
+          "male_age_45_49",
+        ],
+        [
+          Sequelize.fn(
+            "SUM",
+            Sequelize.literal(
+              `CASE WHEN patient.gender = true AND patient.age BETWEEN 50 AND 54 THEN 1 ELSE 0 END`
+            )
+          ),
+          "male_age_50_54",
+        ],
+        [
+          Sequelize.fn(
+            "SUM",
+            Sequelize.literal(
+              `CASE WHEN patient.gender = true AND patient.age BETWEEN 55 AND 59 THEN 1 ELSE 0 END`
+            )
+          ),
+          "male_age_55_59",
+        ],
+        [
+          Sequelize.fn(
+            "SUM",
+            Sequelize.literal(
+              `CASE WHEN patient.gender = true AND patient.age BETWEEN 60 AND 64 THEN 1 ELSE 0 END`
+            )
+          ),
+          "male_age_60_64",
+        ],
+        [
+          Sequelize.fn(
+            "SUM",
+            Sequelize.literal(
+              `CASE WHEN patient.gender = true AND patient.age >= 65 THEN 1 ELSE 0 END`
+            )
+          ),
+          "male_age_65_plus",
+        ],
+
+        // Count female patients in each age group
+        [
+          Sequelize.fn(
+            "SUM",
+            Sequelize.literal(
+              `CASE WHEN patient.gender = false AND patient.age <= 1 THEN 1 ELSE 0 END`
+            )
+          ),
+          "female_age_0_1",
+        ],
+        [
+          Sequelize.fn(
+            "SUM",
+            Sequelize.literal(
+              `CASE WHEN patient.gender = false AND patient.age BETWEEN 1 AND 4 THEN 1 ELSE 0 END`
+            )
+          ),
+          "female_age_1_4",
+        ],
+        [
+          Sequelize.fn(
+            "SUM",
+            Sequelize.literal(
+              `CASE WHEN patient.gender = false AND patient.age BETWEEN 5 AND 9 THEN 1 ELSE 0 END`
+            )
+          ),
+          "female_age_5_9",
+        ],
+        [
+          Sequelize.fn(
+            "SUM",
+            Sequelize.literal(
+              `CASE WHEN patient.gender = false AND patient.age BETWEEN 10 AND 14 THEN 1 ELSE 0 END`
+            )
+          ),
+          "female_age_10_14",
+        ],
+        [
+          Sequelize.fn(
+            "SUM",
+            Sequelize.literal(
+              `CASE WHEN patient.gender = false AND patient.age BETWEEN 15 AND 19 THEN 1 ELSE 0 END`
+            )
+          ),
+          "female_age_15_19",
+        ],
+        [
+          Sequelize.fn(
+            "SUM",
+            Sequelize.literal(
+              `CASE WHEN patient.gender = false AND patient.age BETWEEN 20 AND 24 THEN 1 ELSE 0 END`
+            )
+          ),
+          "female_age_20_24",
+        ],
+        [
+          Sequelize.fn(
+            "SUM",
+            Sequelize.literal(
+              `CASE WHEN patient.gender = false AND patient.age BETWEEN 25 AND 29 THEN 1 ELSE 0 END`
+            )
+          ),
+          "female_age_25_29",
+        ],
+        [
+          Sequelize.fn(
+            "SUM",
+            Sequelize.literal(
+              `CASE WHEN patient.gender = false AND patient.age BETWEEN 30 AND 34 THEN 1 ELSE 0 END`
+            )
+          ),
+          "female_age_30_34",
+        ],
+        [
+          Sequelize.fn(
+            "SUM",
+            Sequelize.literal(
+              `CASE WHEN patient.gender = false AND patient.age BETWEEN 35 AND 39 THEN 1 ELSE 0 END`
+            )
+          ),
+          "female_age_35_39",
+        ],
+        [
+          Sequelize.fn(
+            "SUM",
+            Sequelize.literal(
+              `CASE WHEN patient.gender = false AND patient.age BETWEEN 40 AND 44 THEN 1 ELSE 0 END`
+            )
+          ),
+          "female_age_40_44",
+        ],
+        [
+          Sequelize.fn(
+            "SUM",
+            Sequelize.literal(
+              `CASE WHEN patient.gender = false AND patient.age BETWEEN 45 AND 49 THEN 1 ELSE 0 END`
+            )
+          ),
+          "female_age_45_49",
+        ],
+        [
+          Sequelize.fn(
+            "SUM",
+            Sequelize.literal(
+              `CASE WHEN patient.gender = false AND patient.age BETWEEN 50 AND 54 THEN 1 ELSE 0 END`
+            )
+          ),
+          "female_age_50_54",
+        ],
+        [
+          Sequelize.fn(
+            "SUM",
+            Sequelize.literal(
+              `CASE WHEN patient.gender = false AND patient.age BETWEEN 55 AND 59 THEN 1 ELSE 0 END`
+            )
+          ),
+          "female_age_55_59",
+        ],
+        [
+          Sequelize.fn(
+            "SUM",
+            Sequelize.literal(
+              `CASE WHEN patient.gender = false AND patient.age BETWEEN 60 AND 64 THEN 1 ELSE 0 END`
+            )
+          ),
+          "female_age_60_64",
+        ],
+        [
+          Sequelize.fn(
+            "SUM",
+            Sequelize.literal(
+              `CASE WHEN patient.gender = false AND patient.age >= 65 THEN 1 ELSE 0 END`
+            )
+          ),
+          "female_age_65_plus",
+        ],
       ],
-      group: ["date"],
-      order: [["date", "ASC"]], // Order by date ascending
+      include: [
+        {
+          model: Patient,
+          attributes: [], // We only need gender from the Patient model
+        },
+      ],
+      group: [Sequelize.fn("DATE", Sequelize.col("HospitalService.createdAt"))], // Group by date
+      order: [
+        [
+          Sequelize.fn("DATE", Sequelize.col("HospitalService.createdAt")),
+          "ASC",
+        ],
+      ], // Order by date ascending
     });
 
+    // const result = servicesCount.map((service: any) => {
+    //   const {
+    //     date,
+    //     maleCount,
+    //     femaleCount,
+    //     count,
+    //     firstTimeCount,
+    //     reTimeCount,
+    //     inControlCount,
+    //     age_1,
+    //     age_1_4,
+    //     age_5_9,
+    //     age_10_14,
+    //     age_15_19,
+    //     age_20_24,
+    //     age_25_29,
+    //     age_30_34,
+    //     age_35_39,
+    //     age_40_44,
+    //     age_45_49,
+    //     age_50_54,
+    //     age_55_59,
+    //     age_60_64,
+    //     age_65_plus,
+    //     male_age_0_1,
+    //     male_age_1_4,
+    //     male_age_5_9,
+    //     male_age_10_14,
+    //     male_age_15_19,
+    //     male_age_20_24,
+    //     male_age_25_29,
+    //     male_age_30_34,
+    //     male_age_35_39,
+    //     male_age_40_44,
+    //     male_age_45_49,
+    //     male_age_50_54,
+    //     male_age_55_59,
+    //     male_age_60_64,
+    //     male_age_65_plus,
+    //     female_age_0_1,
+    //     female_age_1_4,
+    //     female_age_5_9,
+    //     female_age_10_14,
+    //     female_age_15_19,
+    //     female_age_20_24,
+    //     female_age_25_29,
+    //     female_age_30_34,
+    //     female_age_35_39,
+    //     female_age_40_44,
+    //     female_age_45_49,
+    //     female_age_50_54,
+    //     female_age_55_59,
+    //     female_age_60_64,
+    //     female_age_65_plus,
+    //   } = service;
+    //   return {
+    //     date,
+    //     maleCount,
+    //     femaleCount,
+    //     count,
+    //     firstTimeCount,
+    //     reTimeCount,
+    //     inControlCount,
+    //     totalAges: {
+    //       age_1,
+    //       age_1_4,
+    //       age_5_9,
+    //       age_10_14,
+    //       age_15_19,
+    //       age_20_24,
+    //       age_25_29,
+    //       age_30_34,
+    //       age_35_39,
+    //       age_40_44,
+    //       age_45_49,
+    //       age_50_54,
+    //       age_55_59,
+    //       age_60_64,
+    //       age_65_plus,
+    //     },
+    //     totalAgesGender: {
+    //       male: {
+    //         male_age_0_1,
+    //         male_age_1_4,
+    //         male_age_5_9,
+    //         male_age_10_14,
+    //         male_age_15_19,
+    //         male_age_20_24,
+    //         male_age_25_29,
+    //         male_age_30_34,
+    //         male_age_35_39,
+    //         male_age_40_44,
+    //         male_age_45_49,
+    //         male_age_50_54,
+    //         male_age_55_59,
+    //         male_age_60_64,
+    //         male_age_65_plus,
+    //       },
+    //       female: {
+    //         female_age_0_1,
+    //         female_age_1_4,
+    //         female_age_5_9,
+    //         female_age_10_14,
+    //         female_age_15_19,
+    //         female_age_20_24,
+    //         female_age_25_29,
+    //         female_age_30_34,
+    //         female_age_35_39,
+    //         female_age_40_44,
+    //         female_age_45_49,
+    //         female_age_50_54,
+    //         female_age_55_59,
+    //         female_age_60_64,
+    //         female_age_65_plus,
+    //       },
+    //     },
+    //   };
+    // });
     res.json({
       success: true,
-      data: patientsCount,
-      dates: {
-        startDate,
-        endDate,
-      },
+      data: servicesCount,
     });
   } catch (error: any) {
     res.status(500).json({
