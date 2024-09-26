@@ -167,11 +167,12 @@ export const getServicesMonthByDay = async (req: Request, res: Response) => {
 
   // Get the first and last day of the specified month
   const startDate = dayjs(date).startOf("month").toDate(); // First day of the month
+  const startDatePlusOne = dayjs(startDate).add(1, "day").toDate();
   const endDate = dayjs(date).endOf("month").toDate(); // Last day of the month
 
   const whereCondition: any = {
     createdAt: {
-      [Op.gte]: startDate,
+      [Op.gte]: startDatePlusOne,
       [Op.lte]: endDate,
     },
   };
