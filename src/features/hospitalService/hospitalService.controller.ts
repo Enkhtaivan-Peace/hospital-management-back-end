@@ -54,6 +54,7 @@ export const getServiceById = asyncHandler(
 export const addService = asyncHandler(
   async (req: Request, res: Response): Promise<any> => {
     const newPatient = req.body;
+
     const { data, success, statusCode } = await saveModel(
       HospitalService,
       newPatient

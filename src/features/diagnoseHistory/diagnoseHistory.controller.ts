@@ -59,7 +59,13 @@ export const getPatientDiagnoseHistories = asyncHandler(
   async (req: Request, res: Response): Promise<any> => {
     const { id } = req.params;
     const queryOBJ = { ...req.query };
-    const { query, paginate } = await prepareRequest(queryOBJ, DiagnoseHistory);
+    const { query, paginate } = await prepareRequest(
+      queryOBJ,
+      DiagnoseHistory,
+      {
+        where: { patientId: +id },
+      }
+    );
     query["where"] = {
       patientId: id,
     };
@@ -82,10 +88,16 @@ export const getPatientDiagnoseHistories = asyncHandler(
       DiagnoseHistory,
       query
     );
+
     const message = success
       ? "Оношийн түүхийн дэлгэрэнгүй"
       : "Оношийн түүхийн дэлгэрэнгүйг авахад алдаа гарлаа!";
-    const responseData = { success, message, data, paginate };
+    const responseData = {
+      success,
+      message,
+      data,
+      paginate,
+    };
     return res.status(statusCode).json(responseData);
   }
 );

@@ -2,6 +2,7 @@ import { Op } from "sequelize";
 type TOptional = {
   isSkipCountModel?: boolean;
   includeObj?: any;
+  where?: any;
 };
 export async function pagination(
   page: any,
@@ -14,6 +15,9 @@ export async function pagination(
 
   if (options?.includeObj) {
     convertedWhere["include"] = options.includeObj;
+  }
+  if (options?.where) {
+    convertedWhere["where"] = options.where;
   }
 
   const total = await model.count({ ...convertedWhere });
