@@ -26,12 +26,7 @@ jobs:
     - name: Create .env file
       run: |
         touch .env
-        echo "DB_USER=${{ secrets.DB_USER }}" >> .env
-        echo "DB_PASS=${{ secrets.DB_PASS }}" >> .env
-        echo "DB_NAME=${{ secrets.DB_NAME }}" >> .env
-        echo "PORT=${{ secrets.PORT }}" >> .env
-        echo "ACCESS_TOKEN_SECRET=${{ secrets.ACCESS_TOKEN_SECRET }}" >> .env
-        echo "REFRESH_TOKEN_SECRET_KEY=${{ secrets.REFRESH_TOKEN_SECRET_KEY }}" >> .env
+        echo "${{ secrets.HMS_ENV_FILE }}" > .env
     
     - run: npm ci
     - run: npm run build --if-present
