@@ -141,7 +141,7 @@ function generateUniqueSlug() {
 // seed хийх үедээ идэвхжүүлж ашиглана уу
 
 export async function runSeeds() {
-  // admins.map((admin) => Admin.create(admin));
+  //admins.map((admin) => Admin.create(admin));
   // patientSeeds.map((patient) => Patient.create(patient));
   // diagnoseSeeds.map((diagnose) => Diagnose.create(diagnose));
   // europeDiagnoses.map((europediagnose) =>

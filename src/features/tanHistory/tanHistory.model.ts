@@ -66,7 +66,7 @@ export class TanHistory extends Model {
     validate: {
       isIn: {
         args: [TanTimeTypes],
-        msg: `range нь зөвхөн дараах байж болно: ${TanTimeTypes.join(", ")}`,
+        msg: `tanTime нь зөвхөн дараах байж болно: ${TanTimeTypes.join(", ")}`,
       },
     },
   })

@@ -130,7 +130,7 @@ export const restoreDeletedAdmin = asyncHandler(
 export const adminLogin = asyncHandler(
   async (req: Request, res: Response): Promise<any> => {
     const { email, password } = req.body;
-    console.log("email-password:", email, password);
+
     if (!email || !password)
       throw new Error("Имэйл эсвэл нууц үг илгээгээгүй байна");
     const where = { where: { email: email } };

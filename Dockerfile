@@ -1,20 +1,18 @@
-# Use an official Node.js runtime as a parent image
-FROM node:20
+# Use the official Node.js 20 image as a base
+FROM node:20-alpine
 
-# Set the working directory inside the container
+# Create app directory
 WORKDIR /usr/src/app
 
-# Copy package.json and package-lock.json to the container
+# Install app dependencies
 COPY package*.json ./
+RUN npm install
 
-# Install dependencies
-RUN npm install --production
-
-# Copy the rest of the application code to the container
+# Copy app source code
 COPY . .
 
-# Expose the port that the app runs on
+# Expose the port the app runs on
 EXPOSE 8000
 
-# Run the app
-CMD ["npm", "start"]
+# Start the app
+CMD [ "npm", "start" ]

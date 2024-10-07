@@ -78,4 +78,13 @@ export const admins = [
     password: "1234",
     role: "editor",
   },
+  {
+    id: 12,
+    name: "Булгаа",
+    email: "erdenebulgan.g@otoch-odi.mn",
+    role: "crud",
+    password: "1234",
+    createdAt: "2024-09-04T00:31:45.000Z",
+    updatedAt: "2024-09-04T00:31:45.000Z",
+  },
 ];

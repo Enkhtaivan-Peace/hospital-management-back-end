@@ -12,29 +12,30 @@ import {
 
 import { TanHistory } from "./tanHistory.model";
 import { Tan } from "../tan/tan.model";
+import { Patient } from "../patient/patient.model";
 
 export const getTanHistories = asyncHandler(
   async (req: Request, res: Response): Promise<any> => {
     const queryOBJ = { ...req.query };
     const { query, paginate } = await prepareRequest(queryOBJ, TanHistory);
 
-    // query["include"] = [
-    //   {
-    //     model: Patient,
-    //     attributes: ["id", "name", "registerNumber"],
-    //   },
-    // ];
-    // const { data, success, statusCode, message } = await getModels(
-    //   TanHistory,
-    //   query
-    // );
-    // const responseData = {
-    //   success,
-    //   message,
-    //   data,
-    //   paginate,
-    // };
-    // return res.status(statusCode).json(responseData);
+    query["include"] = [
+      {
+        model: Patient,
+        attributes: ["id", "name", "registerNumber"],
+      },
+    ];
+    const { data, success, statusCode, message } = await getModels(
+      TanHistory,
+      query
+    );
+    const responseData = {
+      success,
+      message,
+      data,
+      paginate,
+    };
+    return res.status(statusCode).json(responseData);
   }
 );
 
@@ -176,6 +177,10 @@ function formatTanHistories(tanHistories: any) {
     acc[date].push({
       id: tanHistory.id,
       desc: tanHistory.desc,
+      rangeType: tanHistory.rangeType,
+      tanTime: tanHistory.tanTime,
+      daruulga: tanHistory.daruulga,
+      beforeFood: tanHistory.beforeFood,
       tan: {
         id: tanHistory.tanId,
         name: tanHistory.tan.name,
