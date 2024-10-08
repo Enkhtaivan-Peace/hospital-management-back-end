@@ -1,15 +1,13 @@
 import jwt from "jsonwebtoken";
 import dotenv from "dotenv";
-dotenv.config();
+//dotenv.config();
 class JwtUtils {
   static readonly SECRET_KEY = process.env.ACCESS_TOKEN_SECRET!;
   static readonly REFRESH_TOKEN_SECRET_KEY = process.env.REFRESH_TOKEN_SECRET!;
 
   static createToken(payload: Record<string, unknown>): string {
     try {
-      console.log(this.SECRET_KEY);
       const token = jwt.sign(payload, this.SECRET_KEY, { expiresIn: "1d" });
-      console.log("here we are");
       return token;
     } catch (e: any) {
       console.log(e);
