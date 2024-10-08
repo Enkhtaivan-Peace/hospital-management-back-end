@@ -1,6 +1,6 @@
 import { NextFunction, Request, Response } from "express";
 import asyncHandler from "express-async-handler";
-import { comparePassword } from "../../common/auth/bcrypt";
+import { comparePassword, hashPassword } from "../../common/auth/bcrypt";
 import JwtUtils from "../../common/auth/jwt";
 import {
   cookieGlobals,
@@ -173,6 +173,23 @@ export const logout = async (
 ): Promise<any> => {
   await endAdminCookieResponse(res, 200, "Системээс гарлаа!");
 };
+
+export const changeAdminPassword = asyncHandler(
+  async (req: Request, res: Response): Promise<any> => {
+    const { newPassword, id } = req.body;
+
+    if (!newPassword || newPassword.length < 6) {
+      return res
+        .status(400)
+        .json({ message: "New password must be at least 6 characters" });
+    }
+
+    const hashedPassword = await hashPassword(newPassword);
+    await Admin.update({ password: hashedPassword }, { where: { id } });
+
+    res.status(200).json({ message: "Password changed successfully" });
+  }
+);
 
 export async function getAdminSeeds(
   req: Request,

@@ -10,11 +10,14 @@ import {
   adminLogin,
   logout,
   restoreDeletedAdmin,
+  changeAdminPassword,
 } from "./admin.controller";
 const router = Router();
 
 router.route("/login").post(adminLogin);
 router.route("/logout").get(logout);
+router.route("/change-password").put(changeAdminPassword);
+
 router.route("/").post(authenticate, authorization("super-admin"), addAdmin);
 router
   .route("/")
