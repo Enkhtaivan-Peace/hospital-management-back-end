@@ -3,7 +3,7 @@ export const admins = [
     id: 1,
     name: "Super Admin",
     email: "admin@gmail.com",
-    password: "admin",
+    password: "admin1234!",
     role: "super-admin",
   },
   {
