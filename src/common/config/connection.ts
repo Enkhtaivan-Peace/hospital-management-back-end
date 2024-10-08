@@ -14,7 +14,7 @@ import { TanHistory } from "../../features/tanHistory/tanHistory.model";
 import { DiagnoseHistory } from "../../features/diagnoseHistory/diagnoseHistory.model";
 import { HospitalService } from "../../features/hospitalService/hospitalService.model";
 
-dotenv.config();
+dotenv.config({path: '/home/ubuntu/actions-runner/_work/hospital-management-back-end/hospital-management-back-end/.env'});
 const connection = new Sequelize({
   dialect: "mysql",
   host: process.env.HOST,

@@ -7,9 +7,12 @@ class JwtUtils {
 
   static createToken(payload: Record<string, unknown>): string {
     try {
+      console.log(this.SECRET_KEY);
       const token = jwt.sign(payload, this.SECRET_KEY, { expiresIn: "1d" });
+      console.log("here we are");
       return token;
     } catch (e: any) {
+      console.log(e);
       throw new Error(e);
     }
   }
