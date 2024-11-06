@@ -13,8 +13,18 @@ import { Tan } from "../../features/tan/tan.model";
 import { TanHistory } from "../../features/tanHistory/tanHistory.model";
 import { DiagnoseHistory } from "../../features/diagnoseHistory/diagnoseHistory.model";
 import { HospitalService } from "../../features/hospitalService/hospitalService.model";
+import { Manage } from "../../features/manage/manage.model";
 
-dotenv.config({path: '/home/ubuntu/actions-runner/_work/hospital-management-back-end/hospital-management-back-end/.env'});
+// in production
+// dotenv.config({path: '/home/ubuntu/actions-runner/_work/hospital-management-back-end/hospital-management-back-end/.env'});
+
+const path =
+  process.env.NODE_ENV === "development"
+    ? undefined // Use default .env in development
+    : "/home/ubuntu/actions-runner/_work/hospital-management-back-end/hospital-management-back-end/.env";
+
+dotenv.config({ path });
+
 const connection = new Sequelize({
   dialect: "mysql",
   host: process.env.HOST,
@@ -35,6 +45,7 @@ const connection = new Sequelize({
     TanHistory,
     DiagnoseHistory,
     HospitalService,
+    Manage,
   ],
   pool: {
     max: 100,

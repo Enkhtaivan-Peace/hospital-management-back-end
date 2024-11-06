@@ -23,6 +23,7 @@ import { tanHistoryRoutes } from "../../features/tanHistory/tanHistory.routes";
 import { diagnoseHistoryRoutes } from "../../features/diagnoseHistory/diagnoseHistory.routes";
 import { homeRoutes } from "../../features/home/home.route";
 import { serviceRoutes } from "../../features/hospitalService/hospitalService.routes";
+import { manageRoutes } from "../../features/manage/manage.routes";
 
 export class ExpressServer {
   private app: Express;
@@ -73,6 +74,7 @@ export class ExpressServer {
     tanRoutes(this.app);
     tanHistoryRoutes(this.app);
     diagnoseHistoryRoutes(this.app);
+    manageRoutes(this.app);
   }
 
   public errorHandlers() {

@@ -2,8 +2,7 @@
 import { ExpressServer } from "./common/express/ExpressServer";
 import { SocketService } from "./common/socket/SocketService";
 import { Server as HttpServer } from "http";
-import dotenv from "dotenv";
-//dotenv.config();
+
 // import { createClient } from "redis";
 // export let client = createClient();
 
