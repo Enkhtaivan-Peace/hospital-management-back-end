@@ -1,5 +1,5 @@
 import { Request, Response } from "express";
-import { prepareRequest } from "../../common/request/request.utils";
+import { prepareRequest, TOptional } from "../../common/request/request.utils";
 import asyncHandler from "express-async-handler";
 
 import {
@@ -13,11 +13,38 @@ import {
 import { DiagnoseHistory } from "./diagnoseHistory.model";
 import { Diagnose } from "../diagnose/diagnose.model";
 import { DiagnoseEurope } from "../diagnoseEurope/diagnoseEurope.model";
+import { Patient } from "../patient/patient.model";
 
 export const getDiagnoseHistories = asyncHandler(
   async (req: Request, res: Response): Promise<any> => {
     const queryOBJ = { ...req.query };
-    const { query, paginate } = await prepareRequest(queryOBJ, DiagnoseHistory);
+    const patientId = req?.body?.patientId;
+    const diagnoseId = req?.body?.diagnoseId;
+    const diagnoseEuropeId = req?.body?.diagnoseEuropeId;
+    const withExtra = req?.body?.withExtra as boolean;
+    // pagination зөв тооцоолоход options обьект хэрэг болно.
+    let options: TOptional = {};
+    // if (patientId) {
+    //   options["where"] = {
+    //     patientId,
+    //   };
+    // }
+    // if (diagnoseId) {
+    //   options["where"] = {
+    //     diagnoseId,
+    //   };
+    // }
+    // if (diagnoseEuropeId) {
+    //   options["where"] = {
+    //     diagnoseEuropeId,
+    //   };
+    // }
+
+    const { query, paginate } = await prepareRequest(
+      queryOBJ,
+      DiagnoseHistory,
+      options
+    );
 
     // query["include"] = [
     //   {
@@ -25,6 +52,32 @@ export const getDiagnoseHistories = asyncHandler(
     //     attributes: ["id", "name", "registerNumber"],
     //   },
     // ];
+    // if (patientId) {
+    //   query["where"] = {
+    //     patientId,
+    //   };
+    // }
+
+    // if (diagnoseId) {
+    //   query["where"] = {
+    //     diagnoseId,
+    //   };
+    // }
+    // if (diagnoseEuropeId) {
+    //   query["where"] = {
+    //     diagnoseEuropeId,
+    //   };
+    // }
+
+    // if (withExtra) {
+    //   query["include"] = [
+    //     {
+    //       model: Patient,
+    //       // attributes: ["name"],
+    //     },
+    //   ];
+    // }
+
     const { data, success, statusCode, message } = await getModels(
       DiagnoseHistory,
       query
@@ -35,6 +88,7 @@ export const getDiagnoseHistories = asyncHandler(
       data,
       paginate,
     };
+
     return res.status(statusCode).json(responseData);
   }
 );

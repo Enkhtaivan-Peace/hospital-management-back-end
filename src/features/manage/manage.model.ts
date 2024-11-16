@@ -48,6 +48,13 @@ export class Manage extends Model {
   paymentMonth!: number;
 
   @Column({
+    type: DataType.INTEGER,
+    allowNull: false, // Set to false if required
+    defaultValue: 10,
+  })
+  delayTime!: number;
+
+  @Column({
     type: DataType.TEXT,
     allowNull: true, // Set to false if required
   })

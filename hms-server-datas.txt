@@ -1,0 +1,8 @@
+hsm backend datas: 
+
+mysql--->
+uname: root
+password: 10BramidaMysql!
+
+uname: phill
+password: password

@@ -1,5 +1,5 @@
 import { Op } from "sequelize";
-type TOptional = {
+export type TOptional = {
   isSkipCountModel?: boolean;
   includeObj?: any;
   where?: any;
