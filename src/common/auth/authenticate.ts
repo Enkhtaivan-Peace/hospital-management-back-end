@@ -76,4 +76,16 @@ export function authorization(...roles: Role[]) {
   };
 }
 
+// export function acceptableUsers(acceptedUsers: string[]) {
+//   return (req: Request, res: Response, next: NextFunction) => {
+//     if (acceptedUsers.length === 0) {
+//       res.status(403).json({
+//         message: "Таны эрх [" + " ]. Энэ үйлдлийг хийхэд эрх хүрэлцэхгүй",
+//       });
+//       return;
+//     }
+//     next();
+//   };
+// }
+
 export default authenticate;

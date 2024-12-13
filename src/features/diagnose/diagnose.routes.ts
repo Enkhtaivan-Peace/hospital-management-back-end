@@ -32,7 +32,7 @@ router
   .put(authenticate, authorization("crud", "editor"), editDiagnoseById);
 router
   .route("/:id")
-  .delete(authenticate, authorization("crud"), deleteDiagnose);
+  .delete(authenticate, authorization("super-admin"), deleteDiagnose);
 
 export function diagnoseRoutes(app: Express) {
   app.get("/api/v1/diagnoses/seeds", getDiagnoseSeeds);

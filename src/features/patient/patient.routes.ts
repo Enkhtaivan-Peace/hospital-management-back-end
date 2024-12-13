@@ -54,7 +54,11 @@ router
   );
 router
   .route("/:id")
-  .put(authenticate, authorization("crud", "editor"), editPatientById);
+  .put(
+    authenticate,
+    authorization("crud", "editor", "writer"),
+    editPatientById
+  );
 router
   .route("/:id")
   .delete(authenticate, authorization("crud", "editor"), deletePatient);
