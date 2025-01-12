@@ -24,6 +24,7 @@ import { diagnoseHistoryRoutes } from "../../features/diagnoseHistory/diagnoseHi
 import { homeRoutes } from "../../features/home/home.route";
 import { serviceRoutes } from "../../features/hospitalService/hospitalService.routes";
 import { manageRoutes } from "../../features/manage/manage.routes";
+import { sslRoutes } from "../../features/ssl/ssl.routes";
 
 export class ExpressServer {
   private app: Express;
@@ -75,6 +76,7 @@ export class ExpressServer {
     tanHistoryRoutes(this.app);
     diagnoseHistoryRoutes(this.app);
     manageRoutes(this.app);
+    sslRoutes(this.app);
   }
 
   public errorHandlers() {

@@ -14,6 +14,7 @@ import { TanHistory } from "../../features/tanHistory/tanHistory.model";
 import { DiagnoseHistory } from "../../features/diagnoseHistory/diagnoseHistory.model";
 import { HospitalService } from "../../features/hospitalService/hospitalService.model";
 import { Manage } from "../../features/manage/manage.model";
+import { Ssl } from "../../features/ssl/ssl.model";
 
 // in production
 // dotenv.config({path: '/home/ubuntu/actions-runner/_work/hospital-management-back-end/hospital-management-back-end/.env'});
@@ -46,6 +47,7 @@ const connection = new Sequelize({
     DiagnoseHistory,
     HospitalService,
     Manage,
+    Ssl,
   ],
   pool: {
     max: 100,
