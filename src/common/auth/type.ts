@@ -1,1 +1,1 @@
-export type Role = "super-admin" | "crud" | "editor" | "writer" | "observer";
+export type Role = 'super-admin' | 'crud' | 'editor' | 'writer' | 'observer';

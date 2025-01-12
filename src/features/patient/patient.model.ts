@@ -1,136 +1,136 @@
 import {
-  Table,
-  Model,
-  Column,
-  DataType,
-  Length,
-  Unique,
-  DeletedAt,
-  BeforeValidate,
-  BelongsToMany,
-  HasMany,
-} from "sequelize-typescript";
-import { Diagnose } from "../diagnose/diagnose.model";
-import { PatientDiagnose } from "../patientDiagnose/patientDiagnose.models";
-import { DiagnoseEurope } from "../diagnoseEurope/diagnoseEurope.model";
-import { PatientEuropeDiagnose } from "../patientEuropeDiagnose/patientEuropeDiagnose.models";
-import { Examination } from "../examination/examination.model";
-import { TanHistory } from "../tanHistory/tanHistory.model";
-import { DiagnoseHistory } from "../diagnoseHistory/diagnoseHistory.model";
-import { HospitalService } from "../hospitalService/hospitalService.model";
+    Table,
+    Model,
+    Column,
+    DataType,
+    Length,
+    Unique,
+    DeletedAt,
+    BeforeValidate,
+    BelongsToMany,
+    HasMany,
+} from 'sequelize-typescript'
+import { Diagnose } from '../diagnose/diagnose.model'
+import { PatientDiagnose } from '../patientDiagnose/patientDiagnose.models'
+import { DiagnoseEurope } from '../diagnoseEurope/diagnoseEurope.model'
+import { PatientEuropeDiagnose } from '../patientEuropeDiagnose/patientEuropeDiagnose.models'
+import { Examination } from '../examination/examination.model'
+import { TanHistory } from '../tanHistory/tanHistory.model'
+import { DiagnoseHistory } from '../diagnoseHistory/diagnoseHistory.model'
+import { HospitalService } from '../hospitalService/hospitalService.model'
 
 @Table({
-  timestamps: true,
-  tableName: "patient",
-  paranoid: true,
+    timestamps: true,
+    tableName: 'patient',
+    paranoid: true,
 })
 export class Patient extends Model {
   @Length({
-    msg: "Үйлчлүүлэгчийн нэрний урт 3-255 урттай байх ёстой",
-    min: 3,
-    max: 255,
+      msg: 'Үйлчлүүлэгчийн нэрний урт 3-255 урттай байх ёстой',
+      min: 3,
+      max: 255,
   })
   @Column({
-    type: DataType.STRING(255),
-    allowNull: false,
+      type: DataType.STRING(255),
+      allowNull: false,
   })
-  name!: string;
+      name!: string
 
   @Unique({
-    name: "registerNumber",
-    msg: "Регистер талбарын утга давхардахгүй байх ёстой",
+      name: 'registerNumber',
+      msg: 'Регистер талбарын утга давхардахгүй байх ёстой',
   })
   @Column({
-    type: DataType.STRING(10),
-    allowNull: false,
+      type: DataType.STRING(10),
+      allowNull: false,
   })
-  registerNumber!: string;
+      registerNumber!: string
 
   @Length({
-    msg: "Үйлчлүүлэгчийн нэрний урт 3-255 урттай байх ёстой",
-    min: 3,
-    max: 255,
+      msg: 'Үйлчлүүлэгчийн нэрний урт 3-255 урттай байх ёстой',
+      min: 3,
+      max: 255,
   })
   @Column({
-    type: DataType.TEXT,
-    allowNull: false,
+      type: DataType.TEXT,
+      allowNull: false,
   })
-  address!: string;
+      address!: string
 
   @Column({
-    type: DataType.BOOLEAN,
-    defaultValue: true,
+      type: DataType.BOOLEAN,
+      defaultValue: true,
   })
-  isUb!: boolean;
+      isUb!: boolean
   @Column({
-    type: DataType.INTEGER,
-    allowNull: false,
+      type: DataType.INTEGER,
+      allowNull: false,
   })
-  age!: number;
+      age!: number
 
   @Column({
-    type: DataType.STRING(8),
-    allowNull: true,
-    validate: {
-      is: /^[0-9]{8}$/, // Regex for exactly 8 digits
-    },
+      type: DataType.STRING(8),
+      allowNull: true,
+      validate: {
+          is: /^[0-9]{8}$/, // Regex for exactly 8 digits
+      },
   })
-  phone?: string;
+      phone?: string
 
   @Column({
-    type: DataType.BOOLEAN,
-    defaultValue: true,
+      type: DataType.BOOLEAN,
+      defaultValue: true,
   })
-  gender!: boolean;
+      gender!: boolean
 
   @Column({
-    type: DataType.TEXT,
-    allowNull: true,
+      type: DataType.TEXT,
+      allowNull: true,
   })
-  desc?: string;
+      desc?: string
 
   @Column({
-    type: DataType.BOOLEAN,
-    defaultValue: false,
+      type: DataType.BOOLEAN,
+      defaultValue: false,
   })
-  isInControl?: boolean;
+      isInControl?: boolean
 
   @Column({
-    type: DataType.TEXT,
-    defaultValue: null,
+      type: DataType.TEXT,
+      defaultValue: null,
   })
-  visitedDates?: string;
+      visitedDates?: string
 
   @DeletedAt
-  deletionDate!: Date;
+      deletionDate!: Date
 
   @BelongsToMany(() => Diagnose, () => PatientDiagnose)
-  diagnoses!: Diagnose[];
+      diagnoses!: Diagnose[]
 
   @BelongsToMany(() => DiagnoseEurope, () => PatientEuropeDiagnose)
-  europeDiagnoses!: DiagnoseEurope[];
+      europeDiagnoses!: DiagnoseEurope[]
 
   @HasMany(() => Examination, {
-    onDelete: "CASCADE",
-    onUpdate: "CASCADE",
+      onDelete: 'CASCADE',
+      onUpdate: 'CASCADE',
   })
-  examinations!: Examination[];
+      examinations!: Examination[]
 
   @HasMany(() => TanHistory, {
-    onDelete: "CASCADE",
-    onUpdate: "CASCADE",
+      onDelete: 'CASCADE',
+      onUpdate: 'CASCADE',
   })
-  tanHistories?: TanHistory[];
+      tanHistories?: TanHistory[]
 
   @HasMany(() => DiagnoseHistory, {
-    onDelete: "CASCADE",
-    onUpdate: "CASCADE",
+      onDelete: 'CASCADE',
+      onUpdate: 'CASCADE',
   })
-  diagnoseHistories?: DiagnoseHistory[];
+      diagnoseHistories?: DiagnoseHistory[]
 
   @HasMany(() => HospitalService, {
-    onDelete: "CASCADE",
-    onUpdate: "CASCADE",
+      onDelete: 'CASCADE',
+      onUpdate: 'CASCADE',
   })
-  services?: HospitalService[];
+      services?: HospitalService[]
 }

@@ -1,39 +1,39 @@
 import {
-  Table,
-  Model,
-  Column,
-  DataType,
-  BelongsToMany,
-  HasMany,
-} from "sequelize-typescript";
-import { PatientDiagnose } from "../patientDiagnose/patientDiagnose.models";
-import { Patient } from "../patient/patient.model";
-import { DiagnoseHistory } from "../diagnoseHistory/diagnoseHistory.model";
+    Table,
+    Model,
+    Column,
+    DataType,
+    BelongsToMany,
+    HasMany,
+} from 'sequelize-typescript'
+import { PatientDiagnose } from '../patientDiagnose/patientDiagnose.models'
+import { Patient } from '../patient/patient.model'
+import { DiagnoseHistory } from '../diagnoseHistory/diagnoseHistory.model'
 
 @Table({
-  timestamps: true,
-  tableName: "diagnose",
-  paranoid: true,
+    timestamps: true,
+    tableName: 'diagnose',
+    paranoid: true,
 })
 export class Diagnose extends Model {
   @Column({
-    type: DataType.STRING(255),
-    allowNull: false,
+      type: DataType.STRING(255),
+      allowNull: false,
   })
-  name!: string;
+      name!: string
 
   @Column({
-    type: DataType.TEXT,
-    allowNull: true,
+      type: DataType.TEXT,
+      allowNull: true,
   })
-  description!: string;
+      description!: string
 
   @BelongsToMany(() => Patient, () => PatientDiagnose)
-  patients!: Patient[];
+      patients!: Patient[]
 
   @HasMany(() => DiagnoseHistory, {
-    onDelete: "CASCADE",
-    onUpdate: "CASCADE",
+      onDelete: 'CASCADE',
+      onUpdate: 'CASCADE',
   })
-  diagnoseHistories?: DiagnoseHistory[];
+      diagnoseHistories?: DiagnoseHistory[]
 }
