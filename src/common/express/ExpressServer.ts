@@ -25,6 +25,7 @@ import { homeRoutes } from '../../features/home/home.route'
 import { serviceRoutes } from '../../features/hospitalService/hospitalService.routes'
 import { manageRoutes } from '../../features/manage/manage.routes'
 import { sslRoutes } from '../../features/ssl/ssl.routes'
+import { notificationsRoutes } from '../../features/notification/notification.routes'
 
 export class ExpressServer {
     private app: Express
@@ -77,6 +78,7 @@ export class ExpressServer {
         diagnoseHistoryRoutes(this.app)
         manageRoutes(this.app)
         sslRoutes(this.app)
+        notificationsRoutes(this.app)
     }
 
     public errorHandlers() {
