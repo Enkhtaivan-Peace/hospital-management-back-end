@@ -82,9 +82,6 @@ export class Admin extends Model {
   @DeletedAt
   deletionDate!: Date;
 
-  @HasMany(() => Notification)
-  notifications!: Notification[];
-
   @BeforeCreate
   static async hashPassword(instance: Admin) {
     const saltRounds = 10;

@@ -13,8 +13,10 @@ import {
   UpdatedAt,
   BelongsTo,
   ForeignKey,
+  HasMany,
 } from "sequelize-typescript";
 import { Admin } from "../admin/admin.model";
+import { NotificationsUser } from "../notifications-user/notificationsUser.model";
 
 @Table({
   timestamps: true,
@@ -50,20 +52,14 @@ export class Notification extends Model {
   })
   message!: string;
 
-  @Default(false)
-  @Column(DataType.BOOLEAN)
-  isRead!: boolean;
+  @Column({
+    type: DataType.DATE,
+    allowNull: true,
+  })
+  scheduledAt!: Date;
 
-  @Default(false)
-  @Column(DataType.BOOLEAN)
-  isGlobal!: boolean; // Бүх хэрэглэгчдэд хамаарах эсэх
-
-  @ForeignKey(() => Admin)
-  @Column({ type: DataType.INTEGER, allowNull: true })
-  adminId!: number | null;
-
-  @BelongsTo(() => Admin)
-  admin!: Admin;
+  @HasMany(() => NotificationsUser)
+  userNotifications!: NotificationsUser[];
 
   @DeletedAt
   deletionDate!: Date;

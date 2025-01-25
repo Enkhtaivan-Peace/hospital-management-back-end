@@ -16,6 +16,7 @@ import { HospitalService } from "../../features/hospitalService/hospitalService.
 import { Manage } from "../../features/manage/manage.model";
 import { Ssl } from "../../features/ssl/ssl.model";
 import { Notification } from "../../features/notification/notification.model";
+import { NotificationsUser } from "../../features/notifications-user/notificationsUser.model";
 
 // in production
 // dotenv.config({path: '/home/ubuntu/actions-runner/_work/hospital-management-back-end/hospital-management-back-end/.env'});
@@ -50,6 +51,7 @@ const connection = new Sequelize({
     Manage,
     Ssl,
     Notification,
+    NotificationsUser,
   ],
   pool: {
     max: 100,
