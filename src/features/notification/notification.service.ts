@@ -1,22 +1,31 @@
 import { Request } from "express";
-import { deleteModel, getModel, getModels, saveModel, updateModel } from "../../utils/crud";
+import {
+  deleteModel,
+  getModel,
+  getModels,
+  saveModel,
+  updateModel,
+} from "../../utils/crud";
 import { Notification } from "./notification.model";
 import { prepareRequest } from "../../common/request/request.utils";
 
-export const NotificationService = {
+export interface IEdit {
+  id: number;
+  body: any;
+}
 
-  getNotifications: async (req: Request) => {
-    const queryOBJ = { ...req.query }
-    const { query, paginate } = await prepareRequest(queryOBJ, Notification)
-    const where = { ...query }
+export const NotificationService = {
+  async getList(queryOBJ: Object) {
+    const { query, paginate } = await prepareRequest(queryOBJ, Notification);
+    const where = { ...query };
     const { data, success, statusCode, message } = await getModels(
       Notification,
-       where
+      where
     );
-    return { statusCode, success, message, data,paginate };
+    return { statusCode, success, message, data, paginate };
   },
-  getNotificationById: async (req: Request) => {
-    const { id } = req.params;
+
+  getDetail: async (id: number) => {
     const where = { where: { id } };
     const { data, success, statusCode, message } = await getModel(
       Notification,
@@ -25,19 +34,21 @@ export const NotificationService = {
     return { data, success, statusCode, message };
   },
 
-  editNotificationById: async (req: Request) => {
-    const { id } = req.params;
+  editById: async ({ id, body }: IEdit) => {
     const where = { where: { id } };
-    const { success, statusCode } = await updateModel(Notification, where, req.body);
+    const { success, statusCode } = await updateModel(
+      Notification,
+      where,
+      body
+    );
     return { success, statusCode };
   },
 
-  addNotification: async (req: Request) => {
-    const { success, statusCode } = await saveModel(Notification, req.body);
+  async create(body: Object) {
+    const { success, statusCode } = await saveModel(Notification, body);
     return { success, statusCode };
   },
-  deleteNotification: async (req: Request) => {
-    const { id } = req.params;
+  async deleteById(id: number) {
     const where = { where: { id } };
     const { success, statusCode } = await deleteModel(Notification, where);
     return { success, statusCode };

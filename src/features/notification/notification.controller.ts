@@ -2,39 +2,43 @@ import { Request, Response } from "express";
 import asyncHandler from "express-async-handler";
 import { NotificationService } from "./notification.service";
 
-export const getNotifications = asyncHandler(
-  async (req: Request, res: Response): Promise<any> => {
-    const { statusCode, message, data,paginate } =
-      await NotificationService.getNotifications(req);
+export const NotificationController = {
+  getList: asyncHandler(async (req: Request, res: Response): Promise<any> => {
+    const queryOBJ = { ...req.query };
+    const { statusCode, message, data, paginate } =
+      await NotificationService.getList(queryOBJ);
     return res.status(statusCode).json({ message, data, paginate });
-  }
-);
+  }),
 
-export const getNotificationById = asyncHandler(
-  async (req: Request, res: Response): Promise<any> => {
+  getDetail: asyncHandler(async (req: Request, res: Response): Promise<any> => {
+    const { id } = req.params;
     const { data, success, statusCode, message } =
-      await NotificationService.getNotificationById(req);
+      await NotificationService.getDetail(+id);
     return res.status(statusCode).json({ message, data });
-  }
-);
+  }),
 
-export const editNotificationById = asyncHandler(
-  async (req: Request, res: Response): Promise<any> => {
-    const { success, statusCode } = await NotificationService.editNotificationById(req);
+  editById: asyncHandler(async (req: Request, res: Response): Promise<any> => {
+    const { id } = req.params;
+    const body = req.body;
+    const { success, statusCode } = await NotificationService.editById({
+      id: +id,
+      body,
+    });
     return res.status(statusCode).json({ success });
-  }
-);
+  }),
 
-export const addNotification = asyncHandler(
-  async (req: Request, res: Response): Promise<any> => {
-    const { success, statusCode } = await NotificationService.addNotification(req);
+  create: asyncHandler(async (req: Request, res: Response): Promise<any> => {
+    const body = req.body;
+    const { success, statusCode } = await NotificationService.create(body);
     return res.status(statusCode).json({ success });
-  }
-);
+  }),
 
-export const deleteNotification = asyncHandler(
-  async (req: Request, res: Response): Promise<any> => {
-    const { success, statusCode } = await NotificationService.deleteNotification(req);
-    return res.status(statusCode).json({ success });
-  }
-);
+  deleteById: asyncHandler(
+    async (req: Request, res: Response): Promise<any> => {
+      const { id } = req.params;
+
+      const { success, statusCode } = await NotificationService.deleteById(+id);
+      return res.status(statusCode).json({ success });
+    }
+  ),
+};
