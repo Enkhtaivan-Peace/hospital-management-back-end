@@ -1,8 +1,8 @@
 import { Router, Express } from "express";
 import authenticate, { authorization } from "../../common/auth/authenticate";
-import { NotificationController } from "./notification.controller";
+import { notificationController } from "./notification.controller";
 const { create, deleteById, getList, getDetail, editById } =
-  NotificationController;
+  notificationController;
 const router = Router();
 
 router.route("/").post(authenticate, authorization("super-admin"), create);

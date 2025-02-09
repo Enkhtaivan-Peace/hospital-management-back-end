@@ -1,8 +1,8 @@
 import { Router, Express } from "express";
 import authenticate, { authorization } from "../../common/auth/authenticate";
-import { NotificationUserController } from "./notificationsUser.controller";
+import { notificationUserController } from "./notificationsUser.controller";
 const { create, getList, getDetail, editById, deleteById } =
-  NotificationUserController;
+  notificationUserController;
 
 const router = Router();
 
