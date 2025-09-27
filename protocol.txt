@@ -14,3 +14,11 @@ REFRESH_TOKEN_SECRET=10bradimdaRefresh99950869@
 // production:
     mysql: user => uname: hospital_management
                    pass: Weib8xuv
+
+SSL renew хийх:
+
+1. sudo systemctl stop nginx
+2. sudo certbot certonly --standalone -d odi-system.com -d api.odi-system.com
+3. sudo systemctl start nginx
+
+4. sudo certbot certificates
